@@ -91,14 +91,13 @@
   --bg-table-even: var(--bg-elevated);
 }
 
-/* Dark Mode Override for Blue */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --mode-auto: dark;
-  }
+/* Dark Mode Override for Blue & color-scheme sync */
+:root[data-mode="light"] {
+  color-scheme: light;
 }
 :root[data-mode="dark"],
 :root[data-theme="blue"][data-mode="dark"] {
+  color-scheme: dark;
   --bg: var(--color-bg-dark);
   --bg-alt: var(--color-bg-alt-dark);
   --bg-elevated: var(--color-bg-elevated-dark);
@@ -481,7 +480,7 @@
 
   /* CODE TOKENS (GitHub Style) */
   --code-font-family:
-    "ui-monospace", "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+    ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
   --code-text-shadow: none;
   --code-background: rgba(175, 184, 193, 0.2); /* Dezent Grau */
   --code-color: var(--text); /* Normaler Text statt Farbe */
