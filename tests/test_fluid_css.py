@@ -158,12 +158,21 @@ class TestFluidCssFixes(unittest.TestCase):
             r"\.site-header\s*\{[^}]*border-bottom\s*:\s*1px\s+solid\s+var\(--border\)",
         )
 
-        mobile_block = re.search(
-            r"@media\s*\(\s*max-width\s*:\s*899px\s*\)\s*\{([\s\S]*?)\n\}",
+        mobile_start = re.search(
+            r"@media\s*\(\s*max-width\s*:\s*899px\s*\)\s*\{",
             self.layouts,
         )
-        self.assertIsNotNone(mobile_block)
-        sidebar_mobile = re.search(r"\.sidebar\s*\{([^}]*)\}", mobile_block.group(1))
+        self.assertIsNotNone(mobile_start)
+        depth = 1
+        idx = mobile_start.end()
+        while idx < len(self.layouts) and depth > 0:
+            if self.layouts[idx] == "{":
+                depth += 1
+            elif self.layouts[idx] == "}":
+                depth -= 1
+            idx += 1
+        mobile_body = self.layouts[mobile_start.end() : idx - 1]
+        sidebar_mobile = re.search(r"\.sidebar\s*\{([^}]*)\}", mobile_body)
         self.assertIsNotNone(sidebar_mobile)
         self.assertNotIn("overflow-y: hidden", sidebar_mobile.group(1))
         self.assertNotIn("white-space: nowrap", sidebar_mobile.group(1))
@@ -206,7 +215,7 @@ class TestFluidCssFixes(unittest.TestCase):
             r"\.search-list\s+a:focus-visible",
         ):
             bodies = "\n".join(
-                m.group(1) for m in re.finditer(sel + r"\s*\{([^}]*)\}", self.fluid)
+                m.group(1) for m in re.finditer(sel + r"(?:\s*,[^{}]*)?\s*\{([^}]*)\}", self.fluid)
             )
             self.assertTrue(bodies, f"Missing focus-visible rule for {sel}")
             self.assertRegex(bodies, r"outline\s*:")

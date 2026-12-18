@@ -3,14 +3,20 @@
    Tokens • Base • Layout • Components • Utilities
    ========================================================= */
 
+@layer reset, tokens, base, layout, components, utilities;
+
 /* ---------------------------------------------------------
-   1) BASE STYLES
+   1) RESET & BASE STYLES
    --------------------------------------------------------- */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
 }
+
+@layer base {
 
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
@@ -33,6 +39,8 @@ html {
 body {
   margin: 0;
   font-family: var(--font-family-sans);
+  line-height: 1.5;
+  overflow-wrap: break-word;
   background: var(--bg);
   color: var(--text);
 }
@@ -64,7 +72,7 @@ h5,
 h6 {
   font-weight: var(--font-weight-bold);
   line-height: 1.2;
-  text-wrap: pretty;
+  text-wrap: balance;
   margin-top: 0;
   margin-bottom: var(--space-3);
   color: var(--text-header);
@@ -111,9 +119,12 @@ h6 {
   content: "» " / "";
 }
 
+} /* end @layer base */
+
 /* ---------------------------------------------------------
-   3) COMPONENTS
+   2) COMPONENTS
    --------------------------------------------------------- */
+@layer components {
 
 /* --- Buttons --- */
 .btn {
@@ -138,7 +149,7 @@ h6 {
 
 .btn:hover {
   background: var(--color-primary-soft);
-  color: oklch(0.99 0 0);
+  color: var(--color-on-primary-soft);
   border-color: var(--color-primary);
   box-shadow: var(--shadow-soft);
 }
@@ -160,11 +171,12 @@ h6 {
 .btn-primary {
   background: var(--color-primary);
   border-color: var(--color-primary-dark);
-  color: oklch(0.99 0 0);
+  color: var(--color-on-primary);
 }
 
 .btn-primary:hover {
   background: var(--color-primary-dark);
+  color: var(--color-on-primary-dark);
 }
 
 .btn-outline {
@@ -222,20 +234,20 @@ h6 {
 .page-btn:hover {
   background: var(--color-primary-soft);
   border-color: var(--color-primary);
-  color: oklch(0.99 0 0);
+  color: var(--color-on-primary-soft);
 }
 
 .page-btn.is-active {
   background: var(--color-primary);
   border-color: var(--color-primary-dark);
-  color: oklch(0.99 0 0);
+  color: var(--color-on-primary);
 }
 
 /* --- Theme Toggle Button --- */
 .theme-mode-buttons .btn-icon.active {
   background: var(--color-primary-soft);
   border-color: var(--color-primary);
-  color: oklch(0.99 0 0);
+  color: var(--color-on-primary-soft);
 }
 
 #share-btn:hover svg,
@@ -254,7 +266,8 @@ h6 {
   margin-bottom: var(--space-1);
 }
 
-.field-control {
+.field-control,
+.select-control {
   width: 100%;
   padding: 0.55rem 0.75rem;
   border-radius: var(--radius-sm);
@@ -268,7 +281,8 @@ h6 {
     background var(--transition-normal);
 }
 
-.field-control:focus-visible {
+.field-control:focus-visible,
+.select-control:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
   border-color: var(--color-primary);
@@ -313,7 +327,7 @@ h6 {
   position: absolute;
   inset: 2px;
   border-radius: 2px;
-  background: oklch(0.99 0 0);
+  background: var(--color-on-primary);
 }
 
 .input-radio:checked::after {
@@ -321,7 +335,7 @@ h6 {
   position: absolute;
   inset: 3px;
   border-radius: 999px;
-  background: oklch(0.99 0 0);
+  background: var(--color-on-primary);
 }
 
 /* Toggle Switch */
@@ -398,29 +412,6 @@ h6 {
   }
 }
 
-/* Select */
-.select-control {
-  width: 100%;
-  padding: 0.55rem 0.75rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background: var(--bg-alt);
-  color: var(--text);
-  font: inherit;
-  transition:
-    border-color var(--transition-normal),
-    box-shadow var(--transition-normal),
-    background var(--transition-normal);
-}
-
-.select-control:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 1px
-    color-mix(in oklab, var(--color-primary) 60%, transparent);
-}
-
 /* --- Cards --- */
 .card {
   background: var(--bg-elevated);
@@ -453,23 +444,26 @@ h6 {
    ========================================================= */
 
 .card-ok {
-  border-color: oklch(0.75 0.12 150);
-  box-shadow: 0 0 12px oklch(0.75 0.12 150 / 0.35);
+  border-color: var(--color-success);
+  box-shadow: 0 0 12px color-mix(in oklab, var(--color-success) 35%, transparent);
 }
 
 .card-warning {
-  border-color: oklch(0.85 0.15 90);
-  box-shadow: 0 0 12px oklch(0.85 0.15 90 / 0.35);
+  border-color: var(--color-warning);
+  box-shadow: 0 0 12px color-mix(in oklab, var(--color-warning) 35%, transparent);
 }
 
 .card-critical {
-  border-color: oklch(0.65 0.18 30);
-  box-shadow: 0 0 12px oklch(0.65 0.18 30 / 0.35);
+  border-color: var(--color-error);
+  box-shadow: 0 0 12px color-mix(in oklab, var(--color-error) 35%, transparent);
 }
 
-/* --- Theme Preview Cards – feste Farben je Theme --- */
+/* --- Theme Preview Cards – feste Light-Farben exakt aus tokens.css --- */
 .theme-preview-card {
   cursor: pointer;
+  background: var(--preview-bg);
+  border-color: var(--preview-border);
+  color: var(--preview-text);
   transition:
     transform var(--transition-normal),
     box-shadow var(--transition-normal);
@@ -487,7 +481,7 @@ h6 {
 
 /* Blue */
 .theme-preview-card[data-theme-preview="blue"] {
-  --preview-primary: oklch(0.65 0.16 255);
+  --preview-primary: oklch(0.65 0.16 250);
   --preview-bg: oklch(0.98 0.01 250);
   --preview-text: oklch(0.18 0.02 250);
   --preview-border: oklch(0.88 0.02 250);
@@ -495,7 +489,7 @@ h6 {
 
 /* Emerald */
 .theme-preview-card[data-theme-preview="emerald"] {
-  --preview-primary: oklch(0.72 0.14 150);
+  --preview-primary: oklch(0.65 0.16 150);
   --preview-bg: oklch(0.98 0.01 150);
   --preview-text: oklch(0.18 0.02 150);
   --preview-border: oklch(0.88 0.02 150);
@@ -503,10 +497,10 @@ h6 {
 
 /* Amber */
 .theme-preview-card[data-theme-preview="amber"] {
-  --preview-primary: oklch(0.82 0.18 80);
-  --preview-bg: oklch(0.99 0.02 80);
+  --preview-primary: oklch(0.78 0.18 80);
+  --preview-bg: oklch(0.99 0.01 80);
   --preview-text: oklch(0.2 0.03 80);
-  --preview-border: oklch(0.9 0.03 80);
+  --preview-border: oklch(0.88 0.03 80);
 }
 
 /* Berry */
@@ -519,9 +513,9 @@ h6 {
 
 /* Violet */
 .theme-preview-card[data-theme-preview="violet"] {
-  --preview-primary: oklch(0.7 0.15 270);
-  --preview-bg: oklch(0.98 0.01 270);
-  --preview-text: oklch(0.18 0.02 270);
+  --preview-primary: oklch(0.6 0.2 290);
+  --preview-bg: oklch(0.98 0.01 290);
+  --preview-text: oklch(0.18 0.02 290);
   --preview-border: oklch(0.88 0.02 290);
 }
 
@@ -544,7 +538,7 @@ h6 {
 /* Blue2 */
 .theme-preview-card[data-theme-preview="blue2"] {
   --preview-primary: oklch(0.55 0.15 240);
-  --preview-bg: oklch(0.985 0.002 260);
+  --preview-bg: oklch(0.98 0.01 240);
   --preview-text: oklch(0.15 0.02 240);
   --preview-border: oklch(0.9 0.01 240);
 }
@@ -565,13 +559,6 @@ h6 {
   --preview-border: oklch(0.85 0.05 210);
 }
 
-/* Anwendung der Preview-Variablen */
-.theme-preview-card {
-  background: var(--preview-bg);
-  border-color: var(--preview-border);
-  color: var(--preview-text);
-}
-
 .theme-preview-card .card-title {
   color: var(--preview-primary);
 }
@@ -580,44 +567,39 @@ h6 {
    Message Boxes
    ========================================================= */
 
-.success-msg {
-  color: oklch(0.65 0.15 150);
-  background: oklch(0.9 0.05 150 / 0.25);
+.success-msg,
+.error-msg,
+.info-msg,
+.warning-msg {
   padding: 0.75rem 1rem;
   border-radius: var(--radius-sm);
   margin-bottom: var(--space-3);
   font-size: 0.9rem;
-  border: 1px solid oklch(0.65 0.15 150 / 0.4);
+  border: 1px solid transparent;
+}
+
+.success-msg {
+  color: var(--color-success);
+  background: color-mix(in oklab, var(--color-success) 12%, var(--bg));
+  border-color: color-mix(in oklab, var(--color-success) 45%, transparent);
 }
 
 .error-msg {
-  color: oklch(0.65 0.18 30);
-  background: oklch(0.9 0.05 30 / 0.25);
-  padding: 0.75rem 1rem;
-  border-radius: var(--radius-sm);
-  margin-bottom: var(--space-3);
-  font-size: 0.9rem;
-  border: 1px solid oklch(0.65 0.18 30 / 0.4);
+  color: var(--color-error);
+  background: color-mix(in oklab, var(--color-error) 12%, var(--bg));
+  border-color: color-mix(in oklab, var(--color-error) 45%, transparent);
 }
 
 .info-msg {
-  color: var(--color-primary-dark);
+  color: var(--color-accent-text);
   background: color-mix(in oklab, var(--color-primary) 12%, var(--bg));
-  padding: 0.75rem 1rem;
-  border-radius: var(--radius-sm);
-  margin-bottom: var(--space-3);
-  font-size: 0.9rem;
-  border: 1px solid var(--color-primary);
+  border-color: var(--color-primary);
 }
 
 .warning-msg {
-  color: oklch(0.75 0.15 90);
-  background: oklch(0.95 0.05 90 / 0.25);
-  padding: 0.75rem 1rem;
-  border-radius: var(--radius-sm);
-  margin-bottom: var(--space-3);
-  font-size: 0.9rem;
-  border: 1px solid oklch(0.75 0.15 90 / 0.4);
+  color: var(--color-warning);
+  background: color-mix(in oklab, var(--color-warning) 12%, var(--bg));
+  border-color: color-mix(in oklab, var(--color-warning) 45%, transparent);
 }
 
 /* --- Badges & Chips --- */
@@ -628,7 +610,7 @@ h6 {
   border-radius: var(--radius-pill);
   font-size: 0.8rem;
   background: color-mix(in oklab, var(--color-primary) 12%, var(--bg));
-  color: var(--color-primary-dark);
+  color: var(--color-accent-text);
 }
 
 .badge.soft {
@@ -651,7 +633,7 @@ h6 {
 .chip.active {
   border-color: var(--color-primary);
   background: color-mix(in oklab, var(--color-primary) 14%, var(--bg-alt));
-  color: var(--color-primary-dark);
+  color: var(--color-accent-text);
 }
 
 /* --- Tabs --- */
@@ -677,7 +659,7 @@ h6 {
 
 .tab.active {
   background: var(--color-primary);
-  color: oklch(0.99 0 0);
+  color: var(--color-on-primary);
 }
 
 .tab-panel {
@@ -783,12 +765,12 @@ figcaption {
 .gallery {
   display: grid;
   gap: var(--space-3);
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
 }
 .gallery-2 {
   display: grid;
   gap: var(--space-3);
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
 }
 
 :is(.gallery, .gallery-2) figure {
@@ -921,7 +903,7 @@ ul.toc-level-2 {
   padding: 1rem 1.5rem 1rem 1rem;
   margin: 0.5rem 0 2rem 0;
   display: inline-block;
-  min-width: 300px;
+  min-width: min(300px, 100%);
   max-width: 100%;
 
   /* Fluid Shadow Token */
@@ -981,7 +963,7 @@ ul[class^="toc-level-"] a::before {
   content: "» "; /* Inhalt explizit setzen */
   content: "» " / "";
   color: var(--color-primary-soft); /* Nutzt die "softe" Primärfarbe */
-  font-weight: normal;
+  font-weight: var(--font-weight-normal);
   margin-right: 0.25rem;
   opacity: 0.7;
   display: inline-block;
@@ -1004,9 +986,12 @@ ul[class^="toc-level-"] a::before {
   content: "> " / "";
 }
 
+} /* end @layer components */
+
 /* ---------------------------------------------------------
-   4) UTILITIES
+   3) UTILITIES
    --------------------------------------------------------- */
+@layer utilities {
 
 /* Flex */
 .flex {
@@ -1054,16 +1039,20 @@ ul[class^="toc-level-"] a::before {
 .justify-evenly {
   justify-content: space-evenly;
 }
-.gap-1 {
+.gap-1,
+.grid-gap-1 {
   gap: var(--space-1);
 }
-.gap-2 {
+.gap-2,
+.grid-gap-2 {
   gap: var(--space-2);
 }
-.gap-3 {
+.gap-3,
+.grid-gap-3 {
   gap: var(--space-3);
 }
-.gap-4 {
+.gap-4,
+.grid-gap-4 {
   gap: var(--space-4);
 }
 .gap-5 {
@@ -1073,18 +1062,6 @@ ul[class^="toc-level-"] a::before {
 /* Grid */
 .grid {
   display: grid;
-}
-.grid-gap-1 {
-  gap: var(--space-1);
-}
-.grid-gap-2 {
-  gap: var(--space-2);
-}
-.grid-gap-3 {
-  gap: var(--space-3);
-}
-.grid-gap-4 {
-  gap: var(--space-4);
 }
 .grid-cols-1 {
   grid-template-columns: repeat(1, 1fr);
@@ -1099,13 +1076,13 @@ ul[class^="toc-level-"] a::before {
   grid-template-columns: repeat(4, 1fr);
 }
 .grid-auto-sm {
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
 }
 .grid-auto-md {
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
 }
 .grid-auto-lg {
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
 }
 
 /* Spacing */
@@ -1283,7 +1260,7 @@ blockquote {
   padding: 1rem 1.5rem 1rem 1rem;
   margin: 0.5rem 0 2rem 2rem;
   display: inline-block;
-  min-width: 300px;
+  min-width: min(300px, 100%);
   max-width: 100%;
 
   /* Fluid Shadow Token */
@@ -1328,6 +1305,9 @@ blockquote {
   padding-bottom: calc(var(--space-6) * 1.5);
 }
 
+} /* end @layer utilities */
+
+@layer components {
 /* =========================================================
    Docs-Navigation (Sidebar)
    ========================================================= */
@@ -1360,6 +1340,11 @@ blockquote {
 /* =========================================================
    Tables
    ========================================================= */
+
+.table-wrapper {
+  overflow-x: auto;
+  max-inline-size: 100%;
+}
 
 .table {
   width: 100%;
@@ -1434,7 +1419,7 @@ blockquote {
 .scroll-top-btn:hover {
   background: var(--color-primary-soft);
   border-color: var(--color-primary);
-  color: oklch(0.99 0 0);
+  color: var(--color-on-primary-soft);
 }
 
 .scroll-top-btn.visible {
@@ -1599,20 +1584,13 @@ blockquote {
   }
   .sidebar a:hover {
     background: var(--color-primary-soft);
-    color: oklch(0.99 0 0);
+    color: var(--color-on-primary-soft);
     border-color: var(--color-primary-dark);
   }
-  .sidebar a.is-active {
+  .sidebar a:is(.is-active, .active) {
     background: var(--color-primary);
-    color: oklch(0.99 0 0);
+    color: var(--color-on-primary);
     border-color: var(--color-primary-dark);
-  }
-}
-
-@media (min-width: 1024px) {
-  body {
-    max-width: 1600px;
-    margin: auto;
   }
 }
 
@@ -1670,3 +1648,41 @@ blockquote {
   padding: 0 2px;
   border-radius: 2px;
 }
+
+/* =========================================================
+   FORCED COLORS MODE (Windows High Contrast)
+   ========================================================= */
+@media (forced-colors: active) {
+  .field-control:focus-visible,
+  .select-control:focus-visible,
+  .search-list a:focus-visible,
+  .toggle-input:focus-visible + .toggle {
+    outline: 2px solid Highlight;
+    box-shadow: none;
+  }
+
+  .input-checkbox:checked::after,
+  .input-radio:checked::after {
+    background: Highlight;
+    border: 1px solid HighlightText;
+    forced-color-adjust: none;
+  }
+
+  .toggle {
+    border-color: ButtonText;
+  }
+
+  .toggle-knob {
+    background: ButtonText;
+    forced-color-adjust: none;
+  }
+
+  .toggle-input:checked + .toggle {
+    border-color: Highlight;
+  }
+
+  .toggle-input:checked + .toggle .toggle-knob {
+    background: Highlight;
+  }
+}
+} /* end @layer components */
