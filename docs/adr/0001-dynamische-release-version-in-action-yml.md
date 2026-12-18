@@ -1,14 +1,3 @@
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**
-
-- [ADR 0001 — Dynamische Release-Version in `action.yml`](#adr-0001--dynamische-release-version-in-actionyml)
-  - [Kontext](#kontext)
-  - [Entscheidung](#entscheidung)
-  - [Konsequenzen](#konsequenzen)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
-
 ---
 status: accepted
 date: 2026-12-18

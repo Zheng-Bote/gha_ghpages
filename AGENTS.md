@@ -1,15 +1,3 @@
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**
-
-- [Hinweise für Agenten](#hinweise-f%C3%BCr-agenten)
-  - [Verfassung zuerst](#verfassung-zuerst)
-  - [Ablauf](#ablauf)
-  - [Arbeitsweise](#arbeitsweise)
-  - [Werkzeuge](#werkzeuge)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
-
 <!-- sdd:agents -->
 # Hinweise für Agenten
 

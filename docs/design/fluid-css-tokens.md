@@ -1,20 +1,3 @@
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**
-
-- [Tech Spec — Fluid CSS: Token-Konsolidierung, `light-dark()`, Kontraste und `@layer` (`fluid-css-tokens`)](#tech-spec--fluid-css-token-konsolidierung-light-dark-kontraste-und-layer-fluid-css-tokens)
-  - [Architektur](#architektur)
-    - [Cascade Layers (`AC-7`)](#cascade-layers-ac-7)
-    - [Token-Modell mit `light-dark()` (`AC-1`, `AC-2`, `AC-3`)](#token-modell-mit-light-dark-ac-1-ac-2-ac-3)
-    - [Anpassung bestehender Tests](#anpassung-bestehender-tests)
-  - [Schnittstellen](#schnittstellen)
-  - [Datenmodell](#datenmodell)
-  - [Umsetzung der Akzeptanzkriterien](#umsetzung-der-akzeptanzkriterien)
-  - [Sicherheit](#sicherheit)
-  - [Offene Punkte](#offene-punkte)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
-
 ---
 feature: fluid-css-tokens
 status: active

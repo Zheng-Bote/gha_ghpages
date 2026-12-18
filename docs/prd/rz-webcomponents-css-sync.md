@@ -1,17 +1,3 @@
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**
-
-- [PRD — Web-Components: eingebettetes CSS in `rz-*.js` bereinigen und Herkunft dokumentieren (`rz-webcomponents-css-sync`)](#prd--web-components-eingebettetes-css-in-rz-js-bereinigen-und-herkunft-dokumentieren-rz-webcomponents-css-sync)
-  - [Problem](#problem)
-  - [Ziel](#ziel)
-  - [Nutzer](#nutzer)
-  - [Umfang](#umfang)
-  - [Nicht-Ziele](#nicht-ziele)
-  - [Akzeptanzkriterien](#akzeptanzkriterien)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
-
 ---
 feature: rz-webcomponents-css-sync
 status: active

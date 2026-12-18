@@ -1,29 +1,3 @@
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**
-
-- [Architecture Documentation — `gha_ghpages` (`gh_docs_bot`) (arc42)](#architecture-documentation--gha_ghpages-gh_docs_bot-arc42)
-  - [1. Introduction and Goals](#1-introduction-and-goals)
-    - [1.1 Requirements Overview](#11-requirements-overview)
-    - [1.2 Quality Goals](#12-quality-goals)
-    - [1.3 Stakeholders](#13-stakeholders)
-  - [2. Architecture Constraints](#2-architecture-constraints)
-  - [3. Context and Scope](#3-context-and-scope)
-    - [3.1 Business and Technical Context (D2)](#31-business-and-technical-context-d2)
-    - [3.2 C4 System Context (Structurizr)](#32-c4-system-context-structurizr)
-  - [4. Solution Strategy](#4-solution-strategy)
-  - [5. Building Block View](#5-building-block-view)
-    - [Third-Party Libraries (`CMakeLists.txt` & `include/`)](#third-party-libraries-cmakeliststxt--include)
-  - [6. Runtime View](#6-runtime-view)
-  - [7. Deployment View](#7-deployment-view)
-  - [8. Cross-cutting Concepts](#8-cross-cutting-concepts)
-  - [9. Architecture Decisions](#9-architecture-decisions)
-  - [10. Quality Requirements](#10-quality-requirements)
-  - [11. Risks and Technical Debts](#11-risks-and-technical-debts)
-  - [12. Glossary](#12-glossary)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
-
 # Architecture Documentation — `gha_ghpages` (`gh_docs_bot`) (arc42)
 
 - **Date:** 2026-12-18 (Commit `448e7a1`, project version `2.2.2` per `CMakeLists.txt`)
