@@ -1,10 +1,11 @@
 ---
 feature: fluid-css-tokens
-status: active
+status: archived
 archive-after:
 touches:
   - theme/fluid/assets/css/**
   - tests/**
+release: 2.2.2
 ---
 
 # Tech Spec — Fluid CSS: Token-Konsolidierung, `light-dark()`, Kontraste und `@layer` (`fluid-css-tokens`)

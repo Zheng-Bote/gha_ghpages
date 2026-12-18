@@ -1,0 +1,73 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [2.2.2] - 2026-12-18
+
+### Added
+
+- **Co-located static document assets (`copy-doc-assets`, PR #15 / #14):** `include/core/doc_assets.hpp` copies allowed regular media files (`.png`, `.jpg`, `.jpeg`, `.gif`, `.webp`, `.avif`, `.svg`, `.ico`, `.pdf`, case-insensitive) from `docs/` to `output_root` preserving relative paths and skipping hidden entries, `assets/`, nested `output_root`, and symlinks. Directories without renderable files are omitted from sidebar navigation.
+- **Automated Linux `x86_64` AppImage release workflow (`release-appimage-ci`, PR #12 / #11, ADR 0001):** Added `.github/workflows/release-appimage.yml` to build, test, smoke-test, and upload `SSG_gh_docs_bot-x86_64.AppImage`, `plugins.tar.gz`, and `SHA256SUMS` on published releases (with `workflow_dispatch` dry-run support).
+- **Dynamic release version resolution in `action.yml` (PR #12, ADR 0001):** Optional `version` input (`latest` or SemVer tag); defaults to `github.action_ref` on `v*` tags and `latest` otherwise.
+- **Architecture documentation and diagrams (PR #13):** Added bilingual `arc42` documentation (`docs/architecture/arc42.md`, `docs/architecture/arc42_en.md`), D2/TALA architecture diagrams (`docs/architecture/00-system-context` through `03-deployment`), Structurizr C4 system context (`docs/architecture/structurizr/`), and the overview SVG (`docs/diagrams/architecture.svg`).
+- **Automated tests (CTest & Python `unittest`):** Added C++23 CTest targets (`test_minify_css`, `test_copy_doc_assets`) and 34 Python verification tests under `tests/`.
+- **Spec-Driven Development (`sdd`):** Adopted `sdd` configuration, `constitution.md`, `AGENTS.md`, `GEMINI.md`, and `docs/adr/0001-dynamische-release-version-in-action-yml.md`.
+
+### Changed
+
+- **CMake 4.x compatibility (`cmake-4-compat`, PR #5 / #4):** Pinned and updated `FetchContent` dependencies (`nlohmann_json` `v3.12.0`, `md4c` `release-0.5.3`, `inifile-cpp`, `pugixml` `v1.16`, `libzip` `v0.3.16+miniz.3.1.2`), removed unused `miniz`, and linked `nlohmann_json::nlohmann_json` explicitly to all 14 plugins.
+- **Fluid UI CSS tokens & cascade (`fluid-css-tokens`, PR #9 / #7):** Consolidated tokens with `light-dark()`, improved contrast values, and introduced `@layer` ordering.
+- **Web Components embedded CSS (`rz-webcomponents-css-sync`, PR #10 / #8):** Cleaned embedded styles across `rz-*.js` bundles, removed duplicate `copy` files, and documented component provenance and licensing in `docs/notes/web-components-origin.md`.
+- **README (`README.md`, PR #13):** Updated to reflect the C++23/plugin architecture, `action.yml` inputs, local build/test steps, and documentation links.
+
+### Fixed
+
+- **CSS minifier safety (`minify-css-safety`, PR #6 / #2):** Replaced the regex-based CSS minifier with a stateful scanner (`include/plugins/css_minifier.hpp`) that preserves descendant combinators, pseudo-selectors, strings, and nested rules.
+- **Fluid UI CSS fixes (`fluid-css-fixes`, PR #3 / #1):** Fixed CSS syntax issues, cascade conflicts, accessibility, and reduced-motion handling.
+- **Markdown TOC cleanup (PR #16):** Removed unwanted `doctoc`-generated TOC blocks across `docs/**/*.md` and 5 root/project Markdown files (restoring YAML frontmatter and ADR 0001 lock integrity).
+
+### Removed
+
+- Outdated `linuxdeploy-x86_64.AppImage` and `linuxdeploy-plugin-qt-x86_64.AppImage` binaries, unused `theme/fluid/assets/css/tokens copy.css`, and legacy `docs/architecture/overview.htm` / `docs/architecture/update_v2.md`.
+
+## [2.1.0] - 2026-02-08
+
+### Changed
+
+- Performance improvements.
+
+## [2.0.0] - 2026-02-04
+
+- Tagged release (no separate GitHub release notes published; see comparison link below).
+
+## [1.9.0] - 2026-02-01
+
+### Added
+
+- Convert Markdown and `.htm` files into HTML5 templates with optional per-page Table of Contents (ToC) and selectable example styles.
+
+## [1.8.0] - 2026-01-13
+
+### Added
+
+- Parsing of Markdown (`.md`) and `.htm` body snippets.
+- Theme support with custom HTML templates and optional assets (CSS, images, JS), including Blue (dark/light mode), Matrix, and Tron.
+
+## [1.0.0] - 2026-01-12
+
+### Added
+
+- Initial release of `gh_docs_bot`, a C++ Static Site Generator packaged as a reusable GitHub Action to build and deploy static documentation websites from Markdown files.
+
+[Unreleased]: https://github.com/Zheng-Bote/gha_ghpages/compare/v2.2.2...HEAD
+[2.2.2]: https://github.com/Zheng-Bote/gha_ghpages/compare/v2.1.0...v2.2.2
+[2.1.0]: https://github.com/Zheng-Bote/gha_ghpages/compare/v2.0.0...v2.1.0
+[2.0.0]: https://github.com/Zheng-Bote/gha_ghpages/compare/v1.9.0...v2.0.0
+[1.9.0]: https://github.com/Zheng-Bote/gha_ghpages/compare/v1.8.0...v1.9.0
+[1.8.0]: https://github.com/Zheng-Bote/gha_ghpages/compare/v1.0.0...v1.8.0
+[1.0.0]: https://github.com/Zheng-Bote/gha_ghpages/releases/tag/v1.0.0

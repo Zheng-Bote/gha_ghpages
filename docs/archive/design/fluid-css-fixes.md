@@ -1,11 +1,12 @@
 ---
 feature: fluid-css-fixes
-status: active
+status: archived
 archive-after:
 touches:
   - theme/fluid/assets/css/**
   - theme/desktop/fluid_template.html
   - tests/**
+release: 2.2.2
 ---
 
 # Tech Spec — Fluid CSS: Bugs, Kaskade und Barrierefreiheit beheben (`fluid-css-fixes`)

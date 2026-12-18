@@ -1,6 +1,6 @@
 ---
 feature: release-appimage-ci
-status: active
+status: archived
 archive-after:
 touches:
   - .github/workflows/release-appimage.yml
@@ -8,6 +8,7 @@ touches:
   - action.yml
   - docs/adr/**
   - tests/**
+release: 2.2.2
 ---
 
 # PRD — CI: Linux x86_64 AppImage & `plugins.tar.gz` bauen + dynamische `action.yml`-Version (`release-appimage-ci`)

@@ -1,17 +1,18 @@
 ---
 feature: fluid-css-tokens
-status: active
+status: archived
 archive-after:
 touches:
   - theme/fluid/assets/css/**
   - tests/**
+release: 2.2.2
 ---
 
 # PRD — Fluid CSS: Token-Konsolidierung, `light-dark()`, Kontraste und `@layer` (`fluid-css-tokens`)
 
 ## Problem
 
-Nach Behebung der kritischen Bugs in #1 (`fluid-css-fixes`) bestehen in `theme/fluid/assets/css/` noch folgende Konsistenz-, Wartbarkeits- und Zugänglichkeitslücken (siehe [data/analyse.md](../../data/analyse.md)):
+Nach Behebung der kritischen Bugs in #1 (`fluid-css-fixes`) bestehen in `theme/fluid/assets/css/` noch folgende Konsistenz-, Wartbarkeits- und Zugänglichkeitslücken (siehe [data/analyse.md](../../../data/analyse.md)):
 
 - `tokens.css` wiederholt das Light- und Dark-Mapping (`--bg` … `--bg-table-even`) für alle 10 Themes; `--text-header`, `--code-*` und Status-Tokens fehlen auf `:root`; `--font-weight-normal` ist ungenutzt; 10 `rgba()`-Werte mischen sich mit `oklch()`; ohne JS fällt `:root` bei `prefers-color-scheme: dark` weiter auf helle Farben zurück.
 - Kontraste auf `--color-primary`, `--color-primary-soft`, `--color-primary-dark` (im Dark Mode) sowie Status-Meldungen liegen teils deutlich unter WCAG 1.4.3 (4,5:1), weil `oklch(0.99 0 0)` hartkodiert ist.

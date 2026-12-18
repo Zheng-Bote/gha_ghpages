@@ -1,7 +1,8 @@
 ---
 feature: rz-webcomponents-css-sync
-status: active
+status: archived
 archive-after:
+release: 2.2.2
 ---
 
 # Plan — Web-Components: eingebettetes CSS in `rz-*.js` bereinigen und Herkunft dokumentieren (`rz-webcomponents-css-sync`)

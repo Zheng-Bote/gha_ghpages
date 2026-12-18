@@ -1,7 +1,8 @@
 ---
 feature: minify-css-safety
-status: active
+status: archived
 archive-after:
+release: 2.2.2
 ---
 
 # Plan — CSS-Minifier: Leerzeichen vor Pseudo-Selektoren und in Strings erhalten (`minify-css-safety`)

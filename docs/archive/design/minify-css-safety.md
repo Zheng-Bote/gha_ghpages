@@ -1,12 +1,13 @@
 ---
 feature: minify-css-safety
-status: active
+status: archived
 archive-after:
 touches:
   - include/plugins/css_minifier.hpp
   - src/plugins/minify_plugin.cpp
   - CMakeLists.txt
   - tests/**
+release: 2.2.2
 ---
 
 # Tech Spec — CSS-Minifier: Leerzeichen vor Pseudo-Selektoren und in Strings erhalten (`minify-css-safety`)

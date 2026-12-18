@@ -1,7 +1,8 @@
 ---
 feature: copy-doc-assets
-status: active
+status: archived
 archive-after:
+release: 2.2.2
 ---
 
 # Plan — Core: Statische Medien/Bilder aus docs/ mitkopieren (`copy-doc-assets`)

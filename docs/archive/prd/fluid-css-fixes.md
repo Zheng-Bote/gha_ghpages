@@ -1,18 +1,19 @@
 ---
 feature: fluid-css-fixes
-status: active
+status: archived
 archive-after:
 touches:
   - theme/fluid/assets/css/**
   - theme/desktop/fluid_template.html
   - tests/**
+release: 2.2.2
 ---
 
 # PRD — Fluid CSS: Bugs, Kaskade und Barrierefreiheit beheben (`fluid-css-fixes`)
 
 ## Problem
 
-Die statische Prüfung von `theme/fluid/assets/css/` (siehe [data/analyse.md](../../data/analyse.md)) hat konkrete CSS-Syntaxfehler, unbeabsichtigte Kaskaden-Überschreibungen sowie kritische Barrierefreiheits- und Darstellungsfehler im Fluid-Theme aufgedeckt:
+Die statische Prüfung von `theme/fluid/assets/css/` (siehe [data/analyse.md](../../../data/analyse.md)) hat konkrete CSS-Syntaxfehler, unbeabsichtigte Kaskaden-Überschreibungen sowie kritische Barrierefreiheits- und Darstellungsfehler im Fluid-Theme aufgedeckt:
 
 - Einzelne Regeln werden von Browsern verworfen oder sind wirkungslos (doppelte Timing-Function in `transition`, `font-display` außerhalb von `@font-face`, `img:empty::before`, gequotetes `"ui-monospace"`).
 - Der `.gallery`-Selektor hebt dauerhaft den gesamten Container an; `ul[class^="toc-level-"]` löscht das linke Padding des Inhaltsverzeichnisses; auf Mobile erbt `.sidebar` `overflow-y: hidden` und `white-space: nowrap` aus einer horizontalen Scroll-Regel.

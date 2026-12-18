@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CMAKE_LISTS = ROOT / "CMakeLists.txt"
-DESIGN_DOC = ROOT / "docs" / "design" / "cmake-4-compat.md"
+DESIGN_DOC = ROOT / "docs" / "archive" / "design" / "cmake-4-compat.md"
 
 
 def strip_cmake_comments(text: str) -> str:

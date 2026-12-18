@@ -1,12 +1,13 @@
 ---
 feature: fluid-css-fixes
-status: active
+status: archived
 archive-after:
+release: 2.2.2
 ---
 
 # Plan — Fluid CSS: Bugs, Kaskade und Barrierefreiheit beheben (`fluid-css-fixes`)
 
-Reihenfolge der Umsetzung auf Branch `feature/fluid-css-fixes`. Jede Task nennt das Akzeptanzkriterium, auf das sie einzahlt. Basis ist [data/analyse.md](../../data/analyse.md) und [docs/prd/fluid-css-fixes.md](../prd/fluid-css-fixes.md).
+Reihenfolge der Umsetzung auf Branch `feature/fluid-css-fixes`. Jede Task nennt das Akzeptanzkriterium, auf das sie einzahlt. Basis ist [data/analyse.md](../../../data/analyse.md) und [docs/prd/fluid-css-fixes.md](../prd/fluid-css-fixes.md).
 
 ## Tasks
 

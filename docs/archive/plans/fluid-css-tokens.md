@@ -1,7 +1,8 @@
 ---
 feature: fluid-css-tokens
-status: active
+status: archived
 archive-after:
+release: 2.2.2
 ---
 
 # Plan — Fluid CSS: Token-Konsolidierung, `light-dark()`, Kontraste und `@layer` (`fluid-css-tokens`)
