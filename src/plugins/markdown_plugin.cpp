@@ -17,9 +17,12 @@
  */
 
 #include "plugins/markdown_plugin.hpp"
+#include <array>
+#include <cctype>
 #include <format>
 #include <md4c.h>
 #include <sstream>
+#include <string_view>
 
 namespace ssg::plugins {
 
@@ -30,7 +33,99 @@ class MarkdownRenderer : public core::IRenderer {
     core::IPluginHost &host;
     model::PageContext &ctx;
     std::ostream &out;
+    int image_nesting_level = 0;
+    bool image_open = false;
   };
+
+  static void append_escaped_html(std::ostream &out, const char *text,
+                                  MD_SIZE size) {
+    for (MD_SIZE i = 0; i < size; ++i) {
+      switch (text[i]) {
+      case '<':
+        out << "&lt;";
+        break;
+      case '>':
+        out << "&gt;";
+        break;
+      case '&':
+        out << "&amp;";
+        break;
+      case '"':
+        out << "&quot;";
+        break;
+      default:
+        out << text[i];
+        break;
+      }
+    }
+  }
+
+  static void append_md_attribute(std::ostream &out, const MD_ATTRIBUTE &attr) {
+    if (attr.text == nullptr || attr.size == 0) {
+      return;
+    }
+    if (attr.substr_offsets == nullptr || attr.substr_types == nullptr) {
+      append_escaped_html(out, attr.text, attr.size);
+      return;
+    }
+    for (unsigned i = 0; attr.substr_offsets[i] < attr.size; ++i) {
+      const MD_TEXTTYPE sub_type = attr.substr_types[i];
+      const MD_OFFSET off = attr.substr_offsets[i];
+      const MD_SIZE len = attr.substr_offsets[i + 1] - off;
+      if (sub_type == MD_TEXT_NULLCHAR) {
+        out << "\xEF\xBF\xBD";
+      } else if (sub_type == MD_TEXT_ENTITY) {
+        out.write(attr.text + off, static_cast<std::streamsize>(len));
+      } else {
+        append_escaped_html(out, attr.text + off, len);
+      }
+    }
+  }
+
+  static bool is_safe_image_src(const MD_ATTRIBUTE &attr) {
+    if (attr.text == nullptr || attr.size == 0) {
+      return false;
+    }
+    std::string cleaned;
+    cleaned.reserve(attr.size);
+    for (MD_SIZE i = 0; i < attr.size; ++i) {
+      const unsigned char ch = static_cast<unsigned char>(attr.text[i]);
+      if (ch <= 0x20) {
+        continue;
+      }
+      cleaned.push_back(static_cast<char>(std::tolower(ch)));
+    }
+    if (cleaned.empty()) {
+      return false;
+    }
+    // Block entity-obfuscated schemes (e.g. "&#106;avascript:", "java&colon;").
+    const auto first_delim = cleaned.find_first_of("/?");
+    const std::string_view before_delim(
+        cleaned.data(),
+        first_delim == std::string::npos ? cleaned.size() : first_delim);
+    if (before_delim.find('&') != std::string_view::npos) {
+      return false;
+    }
+    const auto sep = cleaned.find_first_of(":/?#");
+    if (sep == std::string::npos || cleaned[sep] != ':') {
+      return true; // Relative URL or path without scheme
+    }
+    const std::string_view scheme(cleaned.data(), sep);
+    if (scheme == "http" || scheme == "https") {
+      return true;
+    }
+    if (scheme == "data") {
+      static constexpr std::array<std::string_view, 5> kSafeDataPrefixes{
+          "data:image/png;", "data:image/jpeg;", "data:image/gif;",
+          "data:image/webp;", "data:image/avif;"};
+      for (const auto prefix : kSafeDataPrefixes) {
+        if (std::string_view(cleaned).starts_with(prefix)) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
 
   // --- Blocks ---
 
@@ -177,6 +272,12 @@ class MarkdownRenderer : public core::IRenderer {
 
   static int enter_span(MD_SPANTYPE type, void *detail, void *userdata) {
     auto *state = static_cast<RenderState *>(userdata);
+    if (state->image_nesting_level > 0) {
+      if (type == MD_SPAN_IMG) {
+        ++state->image_nesting_level;
+      }
+      return 0;
+    }
 
     switch (type) {
     case MD_SPAN_EM:
@@ -191,6 +292,19 @@ class MarkdownRenderer : public core::IRenderer {
       state->out << std::format("<a href=\"{}\">", href);
       break;
     }
+    case MD_SPAN_IMG: {
+      const auto *img_detail = static_cast<const MD_SPAN_IMG_DETAIL *>(detail);
+      state->image_nesting_level = 1;
+      if (img_detail != nullptr && is_safe_image_src(img_detail->src)) {
+        state->image_open = true;
+        state->out << "<img src=\"";
+        append_md_attribute(state->out, img_detail->src);
+        state->out << "\" alt=\"";
+      } else {
+        state->image_open = false;
+      }
+      break;
+    }
     case MD_SPAN_CODE:
       state->out << "<code>";
       break;
@@ -202,6 +316,25 @@ class MarkdownRenderer : public core::IRenderer {
 
   static int leave_span(MD_SPANTYPE type, void *detail, void *userdata) {
     auto *state = static_cast<RenderState *>(userdata);
+    if (state->image_nesting_level > 0) {
+      if (type == MD_SPAN_IMG) {
+        --state->image_nesting_level;
+        if (state->image_nesting_level == 0 && state->image_open) {
+          const auto *img_detail =
+              static_cast<const MD_SPAN_IMG_DETAIL *>(detail);
+          state->out << "\"";
+          if (img_detail != nullptr && img_detail->title.text != nullptr &&
+              img_detail->title.size > 0) {
+            state->out << " title=\"";
+            append_md_attribute(state->out, img_detail->title);
+            state->out << "\"";
+          }
+          state->out << ">";
+          state->image_open = false;
+        }
+      }
+      return 0;
+    }
     switch (type) {
     case MD_SPAN_EM:
       state->out << "</em>";
@@ -226,33 +359,29 @@ class MarkdownRenderer : public core::IRenderer {
   static int text(MD_TEXTTYPE type, const char *text, MD_SIZE size,
                   void *userdata) {
     auto *state = static_cast<RenderState *>(userdata);
+    if (state->image_nesting_level > 0) {
+      if (!state->image_open) {
+        return 0;
+      }
+      if (type == MD_TEXT_NULLCHAR) {
+        state->out << "\xEF\xBF\xBD";
+      } else if (type == MD_TEXT_ENTITY) {
+        state->out.write(text, static_cast<std::streamsize>(size));
+      } else if (type == MD_TEXT_BR || type == MD_TEXT_SOFTBR) {
+        state->out << ' ';
+      } else {
+        append_escaped_html(state->out, text, size);
+      }
+      return 0;
+    }
     if (state->host.dispatch_md_text(type, text, size, state->ctx, state->out))
       return 0;
 
     if (type == MD_TEXT_HTML || type == MD_TEXT_ENTITY) {
       // Raw HTML or Entity -> Do not escape
-      state->out.write(text, size);
+      state->out.write(text, static_cast<std::streamsize>(size));
     } else {
-      // Basic HTML escaping
-      for (MD_SIZE i = 0; i < size; ++i) {
-        switch (text[i]) {
-        case '<':
-          state->out << "&lt;";
-          break;
-        case '>':
-          state->out << "&gt;";
-          break;
-        case '&':
-          state->out << "&amp;";
-          break;
-        case '"':
-          state->out << "&quot;";
-          break;
-        default:
-          state->out << text[i];
-          break;
-        }
-      }
+      append_escaped_html(state->out, text, size);
     }
     return 0;
   }
@@ -263,10 +392,11 @@ public:
   std::expected<std::string, std::string>
   render(model::PageContext &ctx) override {
     std::stringstream out;
-    RenderState state{host, ctx, out};
+    RenderState state{host, ctx, out, 0, false};
 
     MD_PARSER parser = {0,          MD_DIALECT_GITHUB, enter_block, leave_block,
-                        enter_span, leave_span,        text,        nullptr};
+                        enter_span, leave_span,        text,        nullptr,
+                        nullptr};
 
     int ret = md_parse(ctx.raw_content.c_str(), ctx.raw_content.size(), &parser,
                        &state);
