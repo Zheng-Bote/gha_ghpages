@@ -12,17 +12,14 @@
   box-sizing: border-box;
 }
 
-@starting-style {
-  html {
-    font-display: swap;
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
   }
-  body {
-    background-color: var(--bg);
-  }
-}
 
-@view-transition {
-  navigation: auto;
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 html {
@@ -31,7 +28,6 @@ html {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  scroll-behavior: smooth;
 }
 
 body {
@@ -112,6 +108,7 @@ h6 {
 .brief::before {
   opacity: 0.5;
   content: "» ";
+  content: "» " / "";
 }
 
 /* ---------------------------------------------------------
@@ -144,12 +141,20 @@ h6 {
   color: oklch(0.99 0 0);
   border-color: var(--color-primary);
   box-shadow: var(--shadow-soft);
-  transform: translateY(-1px);
 }
 
 .btn:active {
-  transform: translateY(0);
   box-shadow: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .btn:active {
+    transform: translateY(0);
+  }
 }
 
 .btn-primary {
@@ -185,8 +190,8 @@ h6 {
 
 .btn-icon {
   padding: 0.35rem;
-  width: 2.1rem;
-  height: 2.1rem;
+  min-inline-size: 2.1rem;
+  min-block-size: 2.1rem;
 }
 
 /* --- Pagination --- */
@@ -197,8 +202,8 @@ h6 {
 }
 
 .page-btn {
-  min-width: 2rem;
-  height: 2rem;
+  min-inline-size: 2rem;
+  min-block-size: 2rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background: var(--bg-alt);
@@ -263,11 +268,12 @@ h6 {
     background var(--transition-normal);
 }
 
-.field-control:focus {
-  outline: none;
+.field-control:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
   border-color: var(--color-primary);
   box-shadow: 0 0 0 1px
-    color-mix(in oklch, var(--color-primary) 60%, transparent);
+    color-mix(in oklab, var(--color-primary) 60%, transparent);
 }
 
 /* Checkbox & Radio */
@@ -321,8 +327,9 @@ h6 {
 /* Toggle Switch */
 .toggle {
   position: relative;
-  width: 2.4rem;
-  height: 1.3rem;
+  width: 2.65rem;
+  height: 1.5rem;
+  min-block-size: 1.5rem;
   border-radius: 999px;
   background: var(--bg-alt);
   border: 1px solid var(--border);
@@ -334,27 +341,61 @@ h6 {
 
 .toggle-knob {
   position: absolute;
-  top: 1px;
-  left: 1px;
-  width: 1rem;
-  height: 1rem;
+  top: 50%;
+  left: 0.15rem;
+  width: 1.1rem;
+  height: 1.1rem;
   border-radius: 999px;
   background: var(--bg);
   box-shadow: var(--shadow-soft);
-  transition: transform var(--transition-normal);
+  transform: translateY(-50%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toggle-knob {
+    transition: transform var(--transition-normal);
+  }
 }
 
 .toggle-input {
-  display: none;
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+.toggle-input:focus-visible + .toggle {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 .toggle-input:checked + .toggle .toggle-knob {
-  transform: translateX(1rem);
+  transform: translate(1.1rem, -50%);
 }
 
 .toggle-input:checked + .toggle {
   background: var(--color-primary);
   border-color: var(--color-primary-dark);
+}
+
+@media (pointer: coarse) {
+  .input-checkbox,
+  .input-radio {
+    width: 1.5rem;
+    height: 1.5rem;
+    min-inline-size: 1.5rem;
+    min-block-size: 1.5rem;
+  }
+
+  .toggle {
+    min-inline-size: 2.65rem;
+    min-block-size: 1.5rem;
+  }
 }
 
 /* Select */
@@ -372,11 +413,12 @@ h6 {
     background var(--transition-normal);
 }
 
-.select-control:focus {
-  outline: none;
+.select-control:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
   border-color: var(--color-primary);
   box-shadow: 0 0 0 1px
-    color-mix(in oklch, var(--color-primary) 60%, transparent);
+    color-mix(in oklab, var(--color-primary) 60%, transparent);
 }
 
 /* --- Cards --- */
@@ -434,8 +476,13 @@ h6 {
 }
 
 .theme-preview-card:hover {
-  transform: translateY(-2px);
   box-shadow: var(--shadow-soft);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .theme-preview-card:hover {
+    transform: translateY(-2px);
+  }
 }
 
 /* Blue */
@@ -555,7 +602,7 @@ h6 {
 
 .info-msg {
   color: var(--color-primary-dark);
-  background: color-mix(in oklch, var(--color-primary) 12%, var(--bg));
+  background: color-mix(in oklab, var(--color-primary) 12%, var(--bg));
   padding: 0.75rem 1rem;
   border-radius: var(--radius-sm);
   margin-bottom: var(--space-3);
@@ -580,12 +627,12 @@ h6 {
   padding: 0.15rem 0.55rem;
   border-radius: var(--radius-pill);
   font-size: 0.8rem;
-  background: color-mix(in oklch, var(--color-primary) 12%, var(--bg));
+  background: color-mix(in oklab, var(--color-primary) 12%, var(--bg));
   color: var(--color-primary-dark);
 }
 
 .badge.soft {
-  background: color-mix(in oklch, var(--color-primary) 8%, var(--bg));
+  background: color-mix(in oklab, var(--color-primary) 8%, var(--bg));
 }
 
 .chip {
@@ -603,7 +650,7 @@ h6 {
 
 .chip.active {
   border-color: var(--color-primary);
-  background: color-mix(in oklch, var(--color-primary) 14%, var(--bg-alt));
+  background: color-mix(in oklab, var(--color-primary) 14%, var(--bg-alt));
   color: var(--color-primary-dark);
 }
 
@@ -635,7 +682,12 @@ h6 {
 
 .tab-panel {
   display: none;
-  animation: fadeInTab 0.3s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tab-panel {
+    animation: fadeInTab 0.3s ease;
+  }
 }
 
 .tab-panel.is-active {
@@ -692,11 +744,6 @@ h6 {
 
 /* --- Images --- */
 
-img:empty::before {
-  content: "Image not available";
-  color: red;
-}
-
 /* =========================================================
    Lazy Loading Images
    ========================================================= */
@@ -723,7 +770,7 @@ figure img {
   max-width: 100%;
   border-radius: var(--radius-md);
   display: block;
-  border: 1px solid color-mix(in oklch, var(--border) 70%, transparent);
+  border: 1px solid color-mix(in oklab, var(--border) 70%, transparent);
 }
 
 figcaption {
@@ -744,18 +791,21 @@ figcaption {
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
 }
 
-.gallery,
-.gallery-2 figure {
+:is(.gallery, .gallery-2) figure {
   cursor: pointer;
   transition:
     transform var(--transition-normal),
     box-shadow var(--transition-normal);
 }
 
-.gallery,
-.gallery-2 figure:hover {
-  transform: translateY(-2px);
+:is(.gallery, .gallery-2) figure:hover {
   box-shadow: var(--shadow-soft);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.gallery, .gallery-2) figure:hover {
+    transform: translateY(-2px);
+  }
 }
 
 /* Modal Image */
@@ -837,7 +887,8 @@ figcaption {
   transition: opacity 0.18s ease-out;
 }
 
-.tooltip:hover .tooltip-content {
+.tooltip:hover .tooltip-content,
+.tooltip:focus-within .tooltip-content {
   opacity: 1;
 }
 
@@ -855,7 +906,13 @@ figcaption {
 .toc h3 {
   padding-top: 1.5rem;
 }
-/* 1. Container-Look für die Hauptliste */
+/* 1. Reset für alle Listen-Ebenen (vor spezifischeren Ebenen) */
+ul[class^="toc-level-"] {
+  list-style: none;
+  padding-left: 0; /* Reset padding für saubere Ausrichtung */
+}
+
+/* 2. Container-Look für die Hauptliste */
 ul.toc-level-2 {
   background: var(--bg-alt); /* Nutzt Theme-Hintergrund */
   border: 1px solid var(--border);
@@ -874,12 +931,6 @@ ul.toc-level-2 {
   backdrop-filter: blur(5px);
 }
 
-/* 2. Reset für alle Listen-Ebenen */
-ul[class^="toc-level-"] {
-  list-style: none;
-  padding-left: 0; /* Reset padding für saubere Ausrichtung */
-}
-
 /* 3. Abstände der Listeneinträge */
 ul[class^="toc-level-"] li {
   margin-bottom: 0.4rem;
@@ -888,8 +939,8 @@ ul[class^="toc-level-"] li {
 }
 
 /* 4. Einrückung und Guides für Unterebenen (h3, h4) */
-.toc-level-3,
-.toc-level-4 {
+ul.toc-level-3,
+ul.toc-level-4 {
   margin-top: 0.4rem;
   margin-left: 1.2rem;
   padding-left: 0.8rem;
@@ -897,7 +948,7 @@ ul[class^="toc-level-"] li {
   border-left: 1px solid var(--border);
 }
 
-.toc-level-4 {
+ul.toc-level-4 {
   font-size: 0.9em;
 }
 
@@ -907,19 +958,28 @@ ul[class^="toc-level-"] a {
   font-weight: var(--font-weight-medium);
   text-decoration: none;
   display: inline-block;
-  transition: all var(--transition-fast) ease;
+  transition:
+    color var(--transition-fast),
+    opacity var(--transition-fast),
+    transform var(--transition-fast);
   opacity: 0.9;
 }
 
 ul[class^="toc-level-"] a:hover {
   color: var(--color-primary);
   opacity: 1;
-  transform: translateX(4px); /* Slide-Effekt */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ul[class^="toc-level-"] a:hover {
+    transform: translateX(4px); /* Slide-Effekt */
+  }
 }
 
 /* 6. Anpassung des Pfeils (Breadcrumb-Style Arrow) */
 ul[class^="toc-level-"] a::before {
   content: "» "; /* Inhalt explizit setzen */
+  content: "» " / "";
   color: var(--color-primary-soft); /* Nutzt die "softe" Primärfarbe */
   font-weight: normal;
   margin-right: 0.25rem;
@@ -937,11 +997,11 @@ ul[class^="toc-level-"] a::before {
 
 /* Matrix: Terminal Look */
 :root[data-theme="matrix"] ul.toc-level-2 {
-  border-left-width: 1px; /* Matrix mag eher dünne Linien */
   border: 1px dashed var(--color-primary-dark);
 }
 :root[data-theme="matrix"] ul[class^="toc-level-"] a::before {
   content: "> "; /* Terminal Prompt Style */
+  content: "> " / "";
 }
 
 /* ---------------------------------------------------------
@@ -1169,6 +1229,17 @@ ul[class^="toc-level-"] a::before {
 .hidden {
   display: none;
 }
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
 
 /* Mermaid Diagrams */
 .mermaid {
@@ -1292,7 +1363,8 @@ blockquote {
 
 .table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -1324,7 +1396,7 @@ blockquote {
 }
 
 .table tbody tr:hover {
-  background: color-mix(in oklch, var(--color-primary) 8%, var(--bg));
+  background: color-mix(in oklab, var(--color-primary) 8%, var(--bg));
 }
 
 .table tbody tr:last-child td {
@@ -1352,10 +1424,8 @@ blockquote {
   box-shadow: var(--shadow-soft);
   opacity: 0;
   pointer-events: none;
-  transform: translateY(10px);
   transition:
     opacity 0.3s ease,
-    transform 0.3s ease,
     background var(--transition-normal),
     border-color var(--transition-normal),
     color var(--transition-normal);
@@ -1370,7 +1440,22 @@ blockquote {
 .scroll-top-btn.visible {
   opacity: 1;
   pointer-events: auto;
-  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-top-btn {
+    transform: translateY(10px);
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease,
+      background var(--transition-normal),
+      border-color var(--transition-normal),
+      color var(--transition-normal);
+  }
+
+  .scroll-top-btn.visible {
+    transform: translateY(0);
+  }
 }
 
 /* =========================================================
@@ -1412,7 +1497,18 @@ blockquote {
 .sidebar .nav-list li a:hover {
   color: var(--color-primary);
   background: var(--bg-elevated); /* Subtiler Hintergrund beim Hover */
-  padding-left: 0.5rem; /* Kleiner Einrück-Effekt */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sidebar .nav-list li a {
+    transition:
+      color var(--transition-normal),
+      transform var(--transition-fast);
+  }
+
+  .sidebar .nav-list li a:hover {
+    transform: translateX(0.35rem); /* Kleiner Einrück-Effekt */
+  }
 }
 
 .sidebar .nav-list li a.active {
@@ -1546,9 +1642,13 @@ blockquote {
 }
 
 .search-list a:hover,
-.search-list a:focus {
+.search-list a:focus-visible {
   background: var(--bg-alt);
-  outline: none;
+}
+
+.search-list a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
 }
 
 .search-title {
@@ -1565,7 +1665,7 @@ blockquote {
 }
 
 .search-snippet mark {
-  background: color-mix(in oklch, var(--color-primary) 30%, transparent);
+  background: color-mix(in oklab, var(--color-primary) 30%, transparent);
   color: inherit;
   padding: 0 2px;
   border-radius: 2px;

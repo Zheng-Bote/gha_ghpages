@@ -1,6 +1,6 @@
 ---
 feature: fluid-css-fixes
-status: draft
+status: active
 archive-after:
 touches:
   - theme/fluid/assets/css/**
