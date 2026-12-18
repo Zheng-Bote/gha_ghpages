@@ -1,0 +1,18 @@
+---
+feature: minify-css-safety
+status: active
+archive-after:
+---
+
+# Plan — CSS-Minifier: Leerzeichen vor Pseudo-Selektoren und in Strings erhalten (`minify-css-safety`)
+
+Reihenfolge der Umsetzung auf Branch `feature/minify-css-safety` (Issue #2). Jede Task nennt das Akzeptanzkriterium, auf das sie einzahlt.
+
+## Tasks
+
+- [x] AC-1 C++-Testdatei `tests/test_minify_css.cpp` (SPDX-MIT-Header, ohne externe Abhängigkeiten) mit `// minify-css-safety AC-1` bis `AC-5` anlegen und als CTest-Target `test_minify_css` in `CMakeLists.txt` registrieren.
+- [x] AC-1 `include/plugins/css_minifier.hpp` (SPDX-MIT-Header) mit zustandsbasiertem `ssg::plugins::minify_css` implementieren (Nachfahren-Kombinatoren vor Pseudo-Selektoren erhalten).
+- [x] AC-2 Deklarations-Doppelpunkte per Lookahead erkennen und umgebenden Whitespace entfernen.
+- [x] AC-3 Verschachteltes CSS, `&:hover`, `:root`, `:is(...)` und `@media` korrekt unterscheiden.
+- [x] AC-4 Strings (`"..."`, `'...'`, inkl. Escapes) und unquotierte `url(...)`-Werte unverändert erhalten.
+- [x] AC-5 `src/plugins/minify_plugin.cpp` auf `ssg::plugins::minify_css` umstellen; Build in `$TMPDIR`, `ctest`, `python3 -m unittest discover -s tests`, `sdd lint` und `sdd gate pre-merge` ausführen.

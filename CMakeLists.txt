@@ -235,3 +235,13 @@ set_target_properties(plugin_emoji PROPERTIES
 install(TARGETS ${PROJECT_NAME} RUNTIME DESTINATION bin)
 install(TARGETS plugin_markdown plugin_html plugin_toc plugin_asciidoc plugin_search plugin_sitemap plugin_mermaid plugin_breadcrumb plugin_minify plugin_reading_time plugin_shortcode plugin_office plugin_info plugin_emoji LIBRARY DESTINATION bin/plugins)
 
+# --- Tests ---
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(test_minify_css tests/test_minify_css.cpp)
+    target_include_directories(test_minify_css PRIVATE include)
+    target_compile_definitions(test_minify_css PRIVATE GHA_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
+    target_compile_options(test_minify_css PRIVATE -Wall -Wextra -Wpedantic)
+    add_test(NAME test_minify_css COMMAND test_minify_css)
+endif()
+
