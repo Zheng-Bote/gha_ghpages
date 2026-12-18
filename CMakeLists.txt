@@ -249,5 +249,11 @@ if(BUILD_TESTING)
     target_compile_definitions(test_copy_doc_assets PRIVATE GHA_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
     target_compile_options(test_copy_doc_assets PRIVATE -Wall -Wextra -Wpedantic)
     add_test(NAME test_copy_doc_assets COMMAND test_copy_doc_assets)
+
+    add_executable(test_markdown_img tests/test_markdown_img.cpp src/plugins/markdown_plugin.cpp)
+    target_include_directories(test_markdown_img PRIVATE include ${md4c_SOURCE_DIR}/src)
+    target_link_libraries(test_markdown_img PRIVATE md4c nlohmann_json::nlohmann_json)
+    target_compile_options(test_markdown_img PRIVATE -Wall -Wextra -Wpedantic -Wno-unused-parameter)
+    add_test(NAME test_markdown_img COMMAND test_markdown_img)
 endif()
 
