@@ -1,0 +1,16 @@
+---
+feature: copy-doc-assets
+status: active
+archive-after:
+---
+
+# Plan — Core: Statische Medien/Bilder aus docs/ mitkopieren (`copy-doc-assets`)
+
+Reihenfolge der Umsetzung. Jede Task nennt das Akzeptanzkriterium, auf das sie einzahlt.
+
+## Tasks
+
+- [x] AC-1, AC-2, AC-3 Header `include/core/doc_assets.hpp` mit `is_doc_asset_extension()` und `copy_doc_assets()` (Allowlist, Pfaderhalt, `.*`/`assets`/`output_root`-Filter, Symlink- und Path-Traversal-Schutz) erstellen
+- [x] AC-4, AC-5 `src/core/site_builder.cpp` anpassen: `doc_assets.hpp` einbinden, leere Unterordner in `scan_directory()` überspringen und `copy_doc_assets()` in `build()` vor `on_post_build` aufrufen
+- [x] AC-1, AC-2, AC-3, AC-4, AC-5 Unit-Tests in `tests/test_copy_doc_assets.cpp` schreiben und in `CMakeLists.txt` unter `BUILD_TESTING` registrieren
+- [x] AC-5 Build & `ctest` in `$TMPDIR` (inkl. Zurücksetzen von `include/rz_config.hpp`), `python3 -m unittest discover -s tests`, `sdd lint` und `sdd gate pre-merge` erfolgreich ausführen
