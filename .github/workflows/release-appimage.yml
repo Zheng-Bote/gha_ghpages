@@ -1,0 +1,121 @@
+name: Build & Release AppImage (Linux x86_64)
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Linux x86_64 AppImage
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential \
+            cmake \
+            curl \
+            file \
+            gcc-14 \
+            g++-14 \
+            libcurl4-openssl-dev \
+            python3
+
+      - name: Configure and build (C++23)
+        run: |
+          cmake -S . -B build \
+            -DCMAKE_C_COMPILER=gcc-14 \
+            -DCMAKE_CXX_COMPILER=g++-14 \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_INSTALL_PREFIX=/usr \
+            -DBUILD_TESTING=ON
+          cmake --build build --parallel
+
+      - name: Run C++ and Python tests
+        run: |
+          ctest --test-dir build --output-on-failure
+          python3 -m unittest discover -s tests -v
+
+      - name: Build AppImage and plugins.tar.gz
+        run: |
+          chmod +x create_appimage.sh
+          SKIP_BUILD=1 ./create_appimage.sh
+          sha256sum SSG_gh_docs_bot-x86_64.AppImage plugins.tar.gz > SHA256SUMS
+          cat SHA256SUMS
+
+      - name: Smoke-test extracted AppImage
+        run: |
+          set -euo pipefail
+          SMOKE_DIR="/tmp/gh_docs_bot_smoke"
+          rm -rf "$SMOKE_DIR"
+          mkdir -p "$SMOKE_DIR/docs"
+          cp SSG_gh_docs_bot-x86_64.AppImage plugins.tar.gz "$SMOKE_DIR/"
+          printf '# Smoke Test\n\nHello from AppImage.\n' > "$SMOKE_DIR/docs/index.md"
+          cat > "$SMOKE_DIR/config.cfg" <<EOF
+          [General]
+          template=${GITHUB_WORKSPACE}/theme/desktop/fluid_template.html
+          assets=${GITHUB_WORKSPACE}/theme/fluid/assets
+          output=${SMOKE_DIR}/public
+          base_path=/
+          toc=true
+          [plugins]
+          path=${SMOKE_DIR}/plugins
+          enabled=markdown, html, toc, minify, search, sitemap
+          [reading_time]
+          threshold=200
+          wpm=200
+          EOF
+          cd "$SMOKE_DIR"
+          tar -xzf plugins.tar.gz
+          ./SSG_gh_docs_bot-x86_64.AppImage --appimage-extract
+          LD_LIBRARY_PATH="$PWD/squashfs-root/usr/lib:${LD_LIBRARY_PATH:-}" \
+            ./squashfs-root/AppRun config.cfg docs
+          test -s "$SMOKE_DIR/public/index.html"
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ssg-gh-docs-bot-linux-x86_64
+          path: |
+            SSG_gh_docs_bot-x86_64.AppImage
+            plugins.tar.gz
+            SHA256SUMS
+
+  publish:
+    name: Upload assets to GitHub Release
+    needs: build
+    if: github.event_name == 'release'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: ssg-gh-docs-bot-linux-x86_64
+          path: release-assets
+
+      - name: Upload assets to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG_NAME: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          gh release upload "${TAG_NAME}" \
+            release-assets/SSG_gh_docs_bot-x86_64.AppImage \
+            release-assets/plugins.tar.gz \
+            release-assets/SHA256SUMS \
+            --repo "${GITHUB_REPOSITORY}" \
+            --clobber

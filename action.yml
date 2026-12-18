@@ -1,5 +1,5 @@
 name: "GH Docs Bot Builder"
-description: "Builds and runs the custom C++ Static Site Generator."
+description: "Downloads and runs the custom C++ Static Site Generator."
 author: "Robert Zheng"
 inputs:
   template:
@@ -26,47 +26,82 @@ inputs:
     description: "Enable Table of Contents"
     required: false
     default: "true"
+  version:
+    description: "Release version tag (e.g. v2.3.0) or 'latest'. Defaults to github.action_ref when called on a v* tag, otherwise 'latest'."
+    required: false
+    default: ""
 runs:
   using: "composite"
   steps:
-    - name: Install System Dependencies
+    - name: Download AppImage and Plugins
       shell: bash
+      env:
+        INPUT_VERSION: ${{ inputs.version }}
+        ACTION_REF: ${{ github.action_ref }}
       run: |
-        sudo apt-get update || true
-        # sudo apt-get install -y libmd4c-dev libmd4c-html0 libmd4c-html0-dev libmd4c0 libminizip-ng1 libpugixml1v5
+        set -euo pipefail
 
-    - name: get AppImage
-      shell: bash
-      run: |
-        wget https://github.com/Zheng-Bote/gha_ghpages/releases/download/v2.1.0/SSG_gh_docs_bot-x86_64.AppImage
+        if [ -n "${INPUT_VERSION}" ]; then
+          REL="${INPUT_VERSION}"
+        elif [[ "${ACTION_REF}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([+-][0-9A-Za-z.-]+)?$ ]]; then
+          REL="${ACTION_REF}"
+        else
+          REL="latest"
+        fi
+
+        if [ "${REL}" = "latest" ]; then
+          BASE_URL="https://github.com/Zheng-Bote/gha_ghpages/releases/latest/download"
+        elif [[ "${REL}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([+-][0-9A-Za-z.-]+)?$ ]]; then
+          BASE_URL="https://github.com/Zheng-Bote/gha_ghpages/releases/download/${REL}"
+        else
+          echo "::error::Invalid version input '${REL}'. Expected 'latest' or a SemVer tag (e.g. v2.3.0)."
+          exit 1
+        fi
+
+        echo "Downloading gh_docs_bot release artifacts (${REL})..."
+        curl -fsSL -O "${BASE_URL}/SSG_gh_docs_bot-x86_64.AppImage"
+        curl -fsSL -O "${BASE_URL}/plugins.tar.gz"
+
+        if curl -fsSL -o SHA256SUMS "${BASE_URL}/SHA256SUMS"; then
+          sha256sum -c SHA256SUMS
+        else
+          echo "::warning::SHA256SUMS not found for release '${REL}'; skipping checksum verification."
+        fi
+
         chmod +x SSG_gh_docs_bot-x86_64.AppImage
-
-    - name: get Plugins
-      shell: bash
-      run: |
-        wget https://github.com/Zheng-Bote/gha_ghpages/releases/download/v2.1.0/plugins.tar.gz
-        tar -xvf plugins.tar.gz
+        tar -xzf plugins.tar.gz
 
     - name: Create Configuration
       shell: bash
+      env:
+        INPUT_TEMPLATE: ${{ inputs.template }}
+        INPUT_ASSETS: ${{ inputs.assets }}
+        INPUT_OUTPUT: ${{ inputs.output }}
+        INPUT_BASE_PATH: ${{ inputs.base_path }}
+        INPUT_TOC: ${{ inputs.toc }}
       run: |
-        echo "[General]" > config.cfg
-        echo "template=${{ inputs.template }}" >> config.cfg
-        echo "assets=${{ inputs.assets }}" >> config.cfg
-        echo "output=${{ inputs.output }}" >> config.cfg
-        echo "base_path=${{ inputs.base_path }}" >> config.cfg
-        echo "toc=${{ inputs.toc }}" >> config.cfg
-        echo "[plugins]" >> config.cfg
-        echo "path=./plugins" >> config.cfg
-        echo "enabled=markdown, html, toc, asciidoc, search, sitemap, mermaid, breadcrumb, reading_time, shortcode, minify, office, info, emoji" >> config.cfg
-        echo "[reading_time]" >> config.cfg
-        echo "threshold=200" >> config.cfg
-        echo "wpm=200" >> config.cfg
+        set -euo pipefail
+        cat > config.cfg <<EOF
+        [General]
+        template=${INPUT_TEMPLATE}
+        assets=${INPUT_ASSETS}
+        output=${INPUT_OUTPUT}
+        base_path=${INPUT_BASE_PATH}
+        toc=${INPUT_TOC}
+        [plugins]
+        path=./plugins
+        enabled=markdown, html, toc, asciidoc, search, sitemap, mermaid, breadcrumb, reading_time, shortcode, minify, office, info, emoji
+        [reading_time]
+        threshold=200
+        wpm=200
+        EOF
 
     - name: Run AppImage
       shell: bash
+      env:
+        INPUT_DOCS: ${{ inputs.docs }}
       run: |
-        #./SSG_gh_docs_bot-x86_64.AppImage --appimage-extract-and-run config.cfg ${{ inputs.docs }}
+        set -euo pipefail
         ./SSG_gh_docs_bot-x86_64.AppImage --appimage-extract
-        export LD_LIBRARY_PATH=$PWD/squashfs-root/usr/lib:$LD_LIBRARY_PATH
-        ./squashfs-root/AppRun config.cfg ${{ inputs.docs }}
+        export LD_LIBRARY_PATH="$PWD/squashfs-root/usr/lib:${LD_LIBRARY_PATH:-}"
+        ./squashfs-root/AppRun config.cfg "${INPUT_DOCS}"
