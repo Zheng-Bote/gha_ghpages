@@ -1,10 +1,11 @@
 ---
 feature: cmake-4-compat
-status: active
+status: archived
 archive-after:
 touches:
   - CMakeLists.txt
   - tests/**
+release: 2.2.2
 ---
 
 # Tech Spec — CMake 4.x: FetchContent-Abhängigkeiten aktualisieren und fest pinnen (`cmake-4-compat`)

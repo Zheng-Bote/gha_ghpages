@@ -1,7 +1,8 @@
 ---
 feature: release-appimage-ci
-status: active
+status: archived
 archive-after:
+release: 2.2.2
 ---
 
 # Plan — CI: Linux x86_64 AppImage & `plugins.tar.gz` bauen + dynamische `action.yml`-Version (`release-appimage-ci`)

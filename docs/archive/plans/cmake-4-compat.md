@@ -1,7 +1,8 @@
 ---
 feature: cmake-4-compat
-status: active
+status: archived
 archive-after:
+release: 2.2.2
 ---
 
 # Plan — CMake 4.x: FetchContent-Abhängigkeiten aktualisieren und fest pinnen (`cmake-4-compat`)

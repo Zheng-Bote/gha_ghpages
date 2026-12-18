@@ -1,12 +1,13 @@
 ---
 feature: copy-doc-assets
-status: active
+status: archived
 archive-after:
 touches:
   - include/core/doc_assets.hpp
   - src/core/site_builder.cpp
   - CMakeLists.txt
   - tests/**
+release: 2.2.2
 ---
 
 # Tech Spec — Core: Statische Medien/Bilder aus docs/ mitkopieren (`copy-doc-assets`)

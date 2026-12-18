@@ -1,11 +1,12 @@
 ---
 feature: rz-webcomponents-css-sync
-status: active
+status: archived
 archive-after:
 touches:
   - theme/fluid/assets/js/**
   - docs/**
   - tests/**
+release: 2.2.2
 ---
 
 # Tech Spec — Web-Components: eingebettetes CSS in `rz-*.js` bereinigen und Herkunft dokumentieren (`rz-webcomponents-css-sync`)
