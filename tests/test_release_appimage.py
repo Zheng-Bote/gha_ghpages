@@ -33,7 +33,7 @@ class TestReleaseAppImageCi(unittest.TestCase):
         self.assertRegex(self.workflow, r"release:\s*\n\s*types:\s*\[published\]")
         self.assertIn("workflow_dispatch:", self.workflow)
         self.assertRegex(self.workflow, r"build:[\s\S]*?permissions:\s*\n\s*contents:\s*read")
-        self.assertIn("actions/upload-artifact@v4", self.workflow)
+        self.assertIn("actions/upload-artifact@v7", self.workflow)
         for asset in ("SSG_gh_docs_bot-x86_64.AppImage", "plugins.tar.gz", "SHA256SUMS"):
             self.assertIn(asset, self.workflow)
 
