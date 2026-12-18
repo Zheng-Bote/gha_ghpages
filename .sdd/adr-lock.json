@@ -1,4 +1,6 @@
 {
   "version": 1,
-  "entries": {}
+  "entries": {
+    "docs/adr/0001-dynamische-release-version-in-action-yml.md": "3ffc632badeab4dc7eb5c5dbb6664c96a47019ebbfbd23950b426fb010b787a3"
+  }
 }
