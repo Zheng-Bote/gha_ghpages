@@ -4,10 +4,79 @@
     <loc>https://zheng-bote.github.io/gha_ghpages/index.html</loc>
   </url>
   <url>
-    <loc>https://zheng-bote.github.io/gha_ghpages/architecture/overview.html</loc>
+    <loc>https://zheng-bote.github.io/gha_ghpages/adr/0001-dynamische-release-version-in-action-yml.html</loc>
   </url>
   <url>
-    <loc>https://zheng-bote.github.io/gha_ghpages/architecture/update_v2.html</loc>
+    <loc>https://zheng-bote.github.io/gha_ghpages/architecture/README.html</loc>
+  </url>
+  <url>
+    <loc>https://zheng-bote.github.io/gha_ghpages/architecture/arc42.html</loc>
+  </url>
+  <url>
+    <loc>https://zheng-bote.github.io/gha_ghpages/architecture/arc42_en.html</loc>
+  </url>
+  <url>
+    <loc>https://zheng-bote.github.io/gha_ghpages/archive/design/cmake-4-compat.html</loc>
+  </url>
+  <url>
+    <loc>https://zheng-bote.github.io/gha_ghpages/archive/design/copy-doc-assets.html</loc>
+  </url>
+  <url>
+    <loc>https://zheng-bote.github.io/gha_ghpages/archive/design/fluid-css-fixes.html</loc>
+  </url>
+  <url>
+    <loc>https://zheng-bote.github.io/gha_ghpages/archive/design/fluid-css-tokens.html</loc>
+  </url>
+  <url>
+    <loc>https://zheng-bote.github.io/gha_ghpages/archive/design/minify-css-safety.html</loc>
+  </url>
+  <url>
+    <loc>https://zheng-bote.github.io/gha_ghpages/archive/design/release-appimage-ci.html</loc>
+  </url>
+  <url>
+    <loc>https://zheng-bote.github.io/gha_ghpages/archive/design/rz-webcomponents-css-sync.html</loc>
+  </url>
+  <url>
+    <loc>https://zheng-bote.github.io/gha_ghpages/archive/plans/cmake-4-compat.html</loc>
+  </url>
+  <url>
+    <loc>https://zheng-bote.github.io/gha_ghpages/archive/plans/copy-doc-assets.html</loc>
+  </url>
+  <url>
+    <loc>https://zheng-bote.github.io/gha_ghpages/archive/plans/fluid-css-fixes.html</loc>
+  </url>
+  <url>
+    <loc>https://zheng-bote.github.io/gha_ghpages/archive/plans/fluid-css-tokens.html</loc>
+  </url>
+  <url>
+    <loc>https://zheng-bote.github.io/gha_ghpages/archive/plans/minify-css-safety.html</loc>
+  </url>
+  <url>
+    <loc>https://zheng-bote.github.io/gha_ghpages/archive/plans/release-appimage-ci.html</loc>
+  </url>
+  <url>
+    <loc>https://zheng-bote.github.io/gha_ghpages/archive/plans/rz-webcomponents-css-sync.html</loc>
+  </url>
+  <url>
+    <loc>https://zheng-bote.github.io/gha_ghpages/archive/prd/cmake-4-compat.html</loc>
+  </url>
+  <url>
+    <loc>https://zheng-bote.github.io/gha_ghpages/archive/prd/copy-doc-assets.html</loc>
+  </url>
+  <url>
+    <loc>https://zheng-bote.github.io/gha_ghpages/archive/prd/fluid-css-fixes.html</loc>
+  </url>
+  <url>
+    <loc>https://zheng-bote.github.io/gha_ghpages/archive/prd/fluid-css-tokens.html</loc>
+  </url>
+  <url>
+    <loc>https://zheng-bote.github.io/gha_ghpages/archive/prd/minify-css-safety.html</loc>
+  </url>
+  <url>
+    <loc>https://zheng-bote.github.io/gha_ghpages/archive/prd/release-appimage-ci.html</loc>
+  </url>
+  <url>
+    <loc>https://zheng-bote.github.io/gha_ghpages/archive/prd/rz-webcomponents-css-sync.html</loc>
   </url>
   <url>
     <loc>https://zheng-bote.github.io/gha_ghpages/development/Plugin_dev_guide.html</loc>
@@ -23,6 +92,9 @@
   </url>
   <url>
     <loc>https://zheng-bote.github.io/gha_ghpages/howtos/User_Guide_v2.html</loc>
+  </url>
+  <url>
+    <loc>https://zheng-bote.github.io/gha_ghpages/notes/web-components-origin.html</loc>
   </url>
   <url>
     <loc>https://zheng-bote.github.io/gha_ghpages/screenshots/themes.html</loc>
