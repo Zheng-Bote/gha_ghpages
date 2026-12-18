@@ -25,63 +25,46 @@ add_subdirectory(configure)
 
 include(FetchContent)
 
-# nlohmann/json via FetchContent
+# nlohmann/json via FetchContent (MIT)
 FetchContent_Declare(
   nlohmann_json
   GIT_REPOSITORY https://github.com/nlohmann/json.git
-  GIT_TAG v3.11.2 
+  GIT_TAG v3.12.0
 )
 FetchContent_MakeAvailable(nlohmann_json)
 
 # libcurl via find_package (System-abhängig)
 find_package(CURL REQUIRED)
 
-# md4c via FetchContent
+# md4c via FetchContent (MIT)
 FetchContent_Declare(
   md4c
   GIT_REPOSITORY https://github.com/mity/md4c.git
-  GIT_TAG release-0.5.2
+  GIT_TAG release-0.5.3
 )
 FetchContent_MakeAvailable(md4c)
 
-# inifile-cpp via FetchContent
+# inifile-cpp via FetchContent (MIT; upstream has no releases/tags, pinned to commit SHA)
 FetchContent_Declare(
   inifile-cpp
   GIT_REPOSITORY https://github.com/Rookfighter/inifile-cpp.git
-  GIT_TAG master
+  GIT_TAG 7e49789411beba98ca2c98940c40f7ca7e4b23b5
 )
 FetchContent_MakeAvailable(inifile-cpp)
 
-# pugixml via FetchContent
+# pugixml via FetchContent (MIT)
 FetchContent_Declare(
   pugixml
   GIT_REPOSITORY https://github.com/zeux/pugixml.git
-  GIT_TAG v1.14
+  GIT_TAG v1.16
 )
 FetchContent_MakeAvailable(pugixml)
 
-# miniz via FetchContent (using a cmake-friendly mirror or wrapper if needed, but miniz is single file usually. 
-# We'll use a repo that provides CMake support or just add it manually if it was local. 
-# Since we need to fetch it, let's use a reliable CMake fork or just standard miniz and add library manually if needed.
-# Actually, let's use kubazip which wraps miniz nicely for C++, or just raw miniz.
-# Let's try raw miniz from a repo that has CMakeLists.
-FetchContent_Declare(
-  miniz
-  GIT_REPOSITORY https://github.com/richgel999/miniz.git
-  GIT_TAG master
-)
-FetchContent_MakeAvailable(miniz)
-# Note: miniz upstream might not have CMakeLists.txt. 
-# If it fails, we will create a simple target for it. 
-# Checking typical usage: usually people just drop miniz.c/.h in. 
-# Let's assume for this environment we might need a backup. 
-# Actually, let's use 'zip' library which is C++ wrapper around miniz: https://github.com/kuba--/zip
-
-# zip (C++ wrapper for miniz)
+# zip (MIT; C wrapper around bundled miniz)
 FetchContent_Declare(
   libzip
   GIT_REPOSITORY https://github.com/kuba--/zip.git
-  GIT_TAG master
+  GIT_TAG v0.3.16+miniz.3.1.2
 )
 FetchContent_MakeAvailable(libzip)
 # Suppress warnings for the 3rd party zip library
@@ -111,7 +94,7 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
 # Office Plugin (ODT/DOCX)
 add_library(plugin_office SHARED src/plugins/office_plugin.cpp)
 target_include_directories(plugin_office PRIVATE include ${md4c_SOURCE_DIR}/src)
-target_link_libraries(plugin_office PRIVATE pugixml::pugixml zip)
+target_link_libraries(plugin_office PRIVATE pugixml::pugixml zip nlohmann_json::nlohmann_json)
 set_target_properties(plugin_office PROPERTIES 
     PREFIX ""
     OUTPUT_NAME "plugin_office"
@@ -121,7 +104,7 @@ set_target_properties(plugin_office PROPERTIES
 # Markdown Plugin
 add_library(plugin_markdown SHARED src/plugins/markdown_plugin.cpp)
 target_include_directories(plugin_markdown PRIVATE include ${md4c_SOURCE_DIR}/src)
-target_link_libraries(plugin_markdown PRIVATE md4c-html md4c)
+target_link_libraries(plugin_markdown PRIVATE md4c-html md4c nlohmann_json::nlohmann_json)
 set_target_properties(plugin_markdown PROPERTIES 
     PREFIX ""
     OUTPUT_NAME "plugin_markdown"
@@ -131,6 +114,7 @@ set_target_properties(plugin_markdown PROPERTIES
 # HTML Plugin
 add_library(plugin_html SHARED src/plugins/html_plugin.cpp)
 target_include_directories(plugin_html PRIVATE include ${md4c_SOURCE_DIR}/src)
+target_link_libraries(plugin_html PRIVATE nlohmann_json::nlohmann_json)
 set_target_properties(plugin_html PROPERTIES 
     PREFIX ""
     OUTPUT_NAME "plugin_html"
@@ -140,6 +124,7 @@ set_target_properties(plugin_html PROPERTIES
 # TOC Plugin
 add_library(plugin_toc SHARED src/plugins/toc_plugin.cpp)
 target_include_directories(plugin_toc PRIVATE include ${md4c_SOURCE_DIR}/src)
+target_link_libraries(plugin_toc PRIVATE nlohmann_json::nlohmann_json)
 set_target_properties(plugin_toc PROPERTIES 
     PREFIX ""
     OUTPUT_NAME "plugin_toc"
@@ -149,6 +134,7 @@ set_target_properties(plugin_toc PROPERTIES
 # AsciiDoc Plugin
 add_library(plugin_asciidoc SHARED src/plugins/asciidoc_plugin.cpp)
 target_include_directories(plugin_asciidoc PRIVATE include ${md4c_SOURCE_DIR}/src)
+target_link_libraries(plugin_asciidoc PRIVATE nlohmann_json::nlohmann_json)
 set_target_properties(plugin_asciidoc PROPERTIES 
     PREFIX ""
     OUTPUT_NAME "plugin_asciidoc"
@@ -178,6 +164,7 @@ set_target_properties(plugin_sitemap PROPERTIES
 # Mermaid Plugin
 add_library(plugin_mermaid SHARED src/plugins/mermaid_plugin.cpp)
 target_include_directories(plugin_mermaid PRIVATE include ${md4c_SOURCE_DIR}/src)
+target_link_libraries(plugin_mermaid PRIVATE nlohmann_json::nlohmann_json)
 set_target_properties(plugin_mermaid PROPERTIES 
     PREFIX ""
     OUTPUT_NAME "plugin_mermaid"
@@ -187,6 +174,7 @@ set_target_properties(plugin_mermaid PROPERTIES
 # Breadcrumb Plugin
 add_library(plugin_breadcrumb SHARED src/plugins/breadcrumb_plugin.cpp)
 target_include_directories(plugin_breadcrumb PRIVATE include ${md4c_SOURCE_DIR}/src)
+target_link_libraries(plugin_breadcrumb PRIVATE nlohmann_json::nlohmann_json)
 set_target_properties(plugin_breadcrumb PROPERTIES 
     PREFIX ""
     OUTPUT_NAME "plugin_breadcrumb"
@@ -196,6 +184,7 @@ set_target_properties(plugin_breadcrumb PROPERTIES
 # Minify Plugin
 add_library(plugin_minify SHARED src/plugins/minify_plugin.cpp)
 target_include_directories(plugin_minify PRIVATE include ${md4c_SOURCE_DIR}/src)
+target_link_libraries(plugin_minify PRIVATE nlohmann_json::nlohmann_json)
 set_target_properties(plugin_minify PROPERTIES 
     PREFIX ""
     OUTPUT_NAME "plugin_minify"
@@ -205,6 +194,7 @@ set_target_properties(plugin_minify PROPERTIES
 # Reading Time Plugin
 add_library(plugin_reading_time SHARED src/plugins/reading_time_plugin.cpp)
 target_include_directories(plugin_reading_time PRIVATE include ${md4c_SOURCE_DIR}/src)
+target_link_libraries(plugin_reading_time PRIVATE nlohmann_json::nlohmann_json)
 set_target_properties(plugin_reading_time PROPERTIES 
     PREFIX ""
     OUTPUT_NAME "plugin_reading_time"
@@ -214,6 +204,7 @@ set_target_properties(plugin_reading_time PROPERTIES
 # Shortcode Plugin
 add_library(plugin_shortcode SHARED src/plugins/shortcode_plugin.cpp)
 target_include_directories(plugin_shortcode PRIVATE include ${md4c_SOURCE_DIR}/src)
+target_link_libraries(plugin_shortcode PRIVATE nlohmann_json::nlohmann_json)
 set_target_properties(plugin_shortcode PROPERTIES 
     PREFIX ""
     OUTPUT_NAME "plugin_shortcode"
@@ -223,6 +214,7 @@ set_target_properties(plugin_shortcode PROPERTIES
 # Info Plugin
 add_library(plugin_info SHARED src/plugins/info_plugin.cpp)
 target_include_directories(plugin_info PRIVATE include ${md4c_SOURCE_DIR}/src)
+target_link_libraries(plugin_info PRIVATE nlohmann_json::nlohmann_json)
 set_target_properties(plugin_info PROPERTIES 
     PREFIX ""
     OUTPUT_NAME "plugin_info"
@@ -232,6 +224,7 @@ set_target_properties(plugin_info PROPERTIES
 # Emoji Plugin
 add_library(plugin_emoji SHARED src/plugins/emoji_plugin.cpp)
 target_include_directories(plugin_emoji PRIVATE include ${md4c_SOURCE_DIR}/src)
+target_link_libraries(plugin_emoji PRIVATE nlohmann_json::nlohmann_json)
 set_target_properties(plugin_emoji PROPERTIES 
     PREFIX ""
     OUTPUT_NAME "plugin_emoji"
