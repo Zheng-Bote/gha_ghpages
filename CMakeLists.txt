@@ -243,5 +243,11 @@ if(BUILD_TESTING)
     target_compile_definitions(test_minify_css PRIVATE GHA_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
     target_compile_options(test_minify_css PRIVATE -Wall -Wextra -Wpedantic)
     add_test(NAME test_minify_css COMMAND test_minify_css)
+
+    add_executable(test_copy_doc_assets tests/test_copy_doc_assets.cpp)
+    target_include_directories(test_copy_doc_assets PRIVATE include)
+    target_compile_definitions(test_copy_doc_assets PRIVATE GHA_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
+    target_compile_options(test_copy_doc_assets PRIVATE -Wall -Wextra -Wpedantic)
+    add_test(NAME test_copy_doc_assets COMMAND test_copy_doc_assets)
 endif()
 

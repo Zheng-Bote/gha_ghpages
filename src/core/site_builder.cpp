@@ -17,6 +17,7 @@
  */
 
 #include "core/site_builder.hpp"
+#include "core/doc_assets.hpp"
 
 #include <fstream>
 #include <iostream>
@@ -161,7 +162,10 @@ DirNode SiteBuilder::scan_directory(const fs::path& current_path) {
 
         if (entry.is_directory()) {
             if (name == "assets") continue;
-            node.subdirs.push_back(scan_directory(entry.path()));
+            auto sub = scan_directory(entry.path());
+            if (!sub.files.empty() || !sub.subdirs.empty()) {
+                node.subdirs.push_back(std::move(sub));
+            }
         } else if (entry.is_regular_file()) {
             if (is_supported(entry.path())) {
                 node.files.push_back(entry.path().filename());
@@ -225,7 +229,10 @@ void SiteBuilder::build() {
 
     std::println("Generating pages...");
     process_node(root_node);
-    
+
+    std::println("Copying doc assets...");
+    copy_doc_assets(site_ctx.source_root, site_ctx.output_root);
+
     plugin_manager.dispatch([this](auto& p){ p.on_post_build(site_ctx); });
     std::println("Done! Output in: {}", site_ctx.output_root.string());
 }
