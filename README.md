@@ -1,22 +1,3 @@
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**
-
-- [GitHub Action for GitHub Pages — `gh_docs_bot`](#github-action-for-github-pages--gh_docs_bot)
-  - [Table of Contents](#table-of-contents)
-  - [Features](#features)
-  - [Architecture](#architecture)
-  - [Included Plugins](#included-plugins)
-  - [Status](#status)
-  - [Usage (GitHub Action)](#usage-github-action)
-    - [Inputs (`action.yml`)](#inputs-actionyml)
-  - [Local Build & Tests](#local-build--tests)
-  - [Documentation](#documentation)
-  - [License](#license)
-  - [Author](#author)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
-
 # GitHub Action for GitHub Pages — `gh_docs_bot`
 
 ![License](https://img.shields.io/badge/license-MIT-green.svg)

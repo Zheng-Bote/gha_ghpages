@@ -1,17 +1,3 @@
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**
-
-- [Adopt-Bericht — gha_ghpages](#adopt-bericht--gha_ghpages)
-  - [Reifegrad: L0](#reifegrad-l0)
-  - [Inventar](#inventar)
-  - [Schritte](#schritte)
-  - [Konflikte](#konflikte)
-  - [Archivierung vor dem ersten Release](#archivierung-vor-dem-ersten-release)
-  - [Hinweise](#hinweise)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
-
 ---
 status: active
 ---
