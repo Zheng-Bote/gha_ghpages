@@ -1,11 +1,12 @@
 ---
 feature: markdown-img-support
-status: active
+status: archived
 archive-after:
 touches:
   - src/plugins/markdown_plugin.cpp
   - CMakeLists.txt
   - tests/**
+release: 2.2.3
 ---
 
 # Tech Spec — Markdown-Plugin: Bilder (`MD_SPAN_IMG`) als `<img>` rendern (`markdown-img-support`)

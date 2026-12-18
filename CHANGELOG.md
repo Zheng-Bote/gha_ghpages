@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.2.3] - 2026-12-18
+
+### Fixed
+
+- **Markdown image rendering (`markdown-img-support`, PR #20 / #19):** Added `MD_SPAN_IMG` handling in `src/plugins/markdown_plugin.cpp` so Markdown images (`![alt](src)` and optional `title`) render as `<img>` elements instead of plain alt text, with `image_nesting_level` flattening, HTML attribute escaping (`MD_ATTRIBUTE` entities preserved), deny-by-default URL scheme validation (blocking `javascript:`, `vbscript:`, `data:text/html`, and entity-obfuscated schemes), and the new `test_markdown_img` CTest target.
+
+### Changed
+
+- **GitHub Actions Node 24 runtime (PR #18):** Bumped `actions/checkout` to `v7`, `actions/upload-artifact` to `v7`, and `actions/download-artifact` to `v8` across active workflows (`release-appimage.yml`, `gh_docs_bot.yml`, `quality_security.yml`, `sbom.yml`) and updated `tests/test_release_appimage.py`.
+
 ## [2.2.2] - 2026-12-18
 
 ### Added
@@ -64,7 +74,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release of `gh_docs_bot`, a C++ Static Site Generator packaged as a reusable GitHub Action to build and deploy static documentation websites from Markdown files.
 
-[Unreleased]: https://github.com/Zheng-Bote/gha_ghpages/compare/v2.2.2...HEAD
+[Unreleased]: https://github.com/Zheng-Bote/gha_ghpages/compare/v2.2.3...HEAD
+[2.2.3]: https://github.com/Zheng-Bote/gha_ghpages/compare/v2.2.2...v2.2.3
 [2.2.2]: https://github.com/Zheng-Bote/gha_ghpages/compare/v2.1.0...v2.2.2
 [2.1.0]: https://github.com/Zheng-Bote/gha_ghpages/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/Zheng-Bote/gha_ghpages/compare/v1.9.0...v2.0.0

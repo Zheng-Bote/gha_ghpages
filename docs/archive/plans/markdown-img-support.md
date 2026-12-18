@@ -1,7 +1,8 @@
 ---
 feature: markdown-img-support
-status: active
+status: archived
 archive-after:
+release: 2.2.3
 ---
 
 # Plan — Markdown-Plugin: Bilder (`MD_SPAN_IMG`) als `<img>` rendern (`markdown-img-support`)
