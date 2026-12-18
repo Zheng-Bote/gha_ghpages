@@ -1,3 +1,29 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [Architektur-Dokumentation — `gha_ghpages` (`gh_docs_bot`) (arc42)](#architektur-dokumentation--gha_ghpages-gh_docs_bot-arc42)
+  - [1. Einführung und Ziele](#1-einf%C3%BChrung-und-ziele)
+    - [1.1 Aufgabenstellung](#11-aufgabenstellung)
+    - [1.2 Qualitätsziele](#12-qualit%C3%A4tsziele)
+    - [1.3 Stakeholder](#13-stakeholder)
+  - [2. Randbedingungen](#2-randbedingungen)
+  - [3. Kontextabgrenzung](#3-kontextabgrenzung)
+    - [3.1 Fachlicher und technischer Kontext (D2)](#31-fachlicher-und-technischer-kontext-d2)
+    - [3.2 C4 System Context (Structurizr)](#32-c4-system-context-structurizr)
+  - [4. Lösungsstrategie](#4-l%C3%B6sungsstrategie)
+  - [5. Bausteinsicht](#5-bausteinsicht)
+    - [Verwendete Drittbibliotheken (`CMakeLists.txt` & `include/`)](#verwendete-drittbibliotheken-cmakeliststxt--include)
+  - [6. Laufzeitsicht](#6-laufzeitsicht)
+  - [7. Verteilungssicht](#7-verteilungssicht)
+  - [8. Querschnittliche Konzepte](#8-querschnittliche-konzepte)
+  - [9. Architekturentscheidungen](#9-architekturentscheidungen)
+  - [10. Qualitätsanforderungen](#10-qualit%C3%A4tsanforderungen)
+  - [11. Risiken und technische Schulden](#11-risiken-und-technische-schulden)
+  - [12. Glossar](#12-glossar)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Architektur-Dokumentation — `gha_ghpages` (`gh_docs_bot`) (arc42)
 
 - **Stand:** 2026-12-18 (Commit `448e7a1`, Projektversion `2.2.2` laut `CMakeLists.txt`)

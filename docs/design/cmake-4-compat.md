@@ -1,3 +1,18 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [Tech Spec — CMake 4.x: FetchContent-Abhängigkeiten aktualisieren und fest pinnen (`cmake-4-compat`)](#tech-spec--cmake-4x-fetchcontent-abh%C3%A4ngigkeiten-aktualisieren-und-fest-pinnen-cmake-4-compat)
+  - [Architektur](#architektur)
+  - [Schnittstellen](#schnittstellen)
+  - [Datenmodell](#datenmodell)
+  - [Abhängigkeits-Matrix (Lizenz & CMake-Kompatibilität)](#abh%C3%A4ngigkeits-matrix-lizenz--cmake-kompatibilit%C3%A4t)
+  - [Umsetzung der Akzeptanzkriterien](#umsetzung-der-akzeptanzkriterien)
+  - [Sicherheit](#sicherheit)
+  - [Offene Punkte](#offene-punkte)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ---
 feature: cmake-4-compat
 status: active

@@ -1,3 +1,20 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [Tech Spec — CI: Linux x86_64 AppImage & `plugins.tar.gz` bauen + dynamische `action.yml`-Version (`release-appimage-ci`)](#tech-spec--ci-linux-x86_64-appimage--pluginstargz-bauen--dynamische-actionyml-version-release-appimage-ci)
+  - [Architektur](#architektur)
+    - [Workflow-Aufteilung (`.github/workflows/release-appimage.yml`)](#workflow-aufteilung-githubworkflowsrelease-appimageyml)
+    - [`create_appimage.sh`](#create_appimagesh)
+    - [`action.yml`](#actionyml)
+  - [Schnittstellen](#schnittstellen)
+  - [Datenmodell](#datenmodell)
+  - [Umsetzung der Akzeptanzkriterien](#umsetzung-der-akzeptanzkriterien)
+  - [Sicherheit](#sicherheit)
+  - [Offene Punkte](#offene-punkte)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ---
 feature: release-appimage-ci
 status: active

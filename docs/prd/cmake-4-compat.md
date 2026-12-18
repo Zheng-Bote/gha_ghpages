@@ -1,3 +1,17 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [PRD — CMake 4.x: FetchContent-Abhängigkeiten aktualisieren und fest pinnen (`cmake-4-compat`)](#prd--cmake-4x-fetchcontent-abh%C3%A4ngigkeiten-aktualisieren-und-fest-pinnen-cmake-4-compat)
+  - [Problem](#problem)
+  - [Ziel](#ziel)
+  - [Nutzer](#nutzer)
+  - [Umfang](#umfang)
+  - [Nicht-Ziele](#nicht-ziele)
+  - [Akzeptanzkriterien](#akzeptanzkriterien)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ---
 feature: cmake-4-compat
 status: active

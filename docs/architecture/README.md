@@ -1,3 +1,14 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [Architektur-Diagramme — Index](#architektur-diagramme--index)
+  - [Übersicht](#%C3%9Cbersicht)
+  - [Quellen (Code-Belege)](#quellen-code-belege)
+  - [Rendering](#rendering)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Architektur-Diagramme — Index
 
 Index der codebasierten Architekturdiagramme für `gha_ghpages` (`gh_docs_bot`). Alle fachlichen Erklärungen stehen in [arc42.md](arc42.md).
