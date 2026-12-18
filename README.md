@@ -1,140 +1,134 @@
-# Github Action for GitHub Pages - gh_docs_bot
+# GitHub Action for GitHub Pages — `gh_docs_bot`
 
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
-![Platform](https://img.shields.io/badge/platform-Github_Action_|_Linux-lightgrey.svg)
+![Platform](https://img.shields.io/badge/platform-Linux_x86__64-lightgrey.svg)
 [![GitHub release (latest by date)](https://img.shields.io/github/v/release/Zheng-Bote/gha_ghpages?logo=GitHub)](https://github.com/Zheng-Bote/gha_ghpages/releases)
 
-**gh_docs_bot** is a high-performance C++ Static Site Generator (SSG) built as a reusable GitHub Action. It is designed to automatically build and deploy static documentation websites from Markdown, HTML, AsciiDoc, and Office files (ODT/DOCX) directly within your GitHub workflows.
+**`gh_docs_bot`** is a C++23 Static Site Generator (SSG, `CMakeLists.txt` version `2.2.2`) with 14 dynamically loaded shared-library plugins and a reusable composite GitHub Action (`action.yml`). It converts Markdown, HTML fragments, AsciiDoc, and Office files (ODT/DOCX) into a static documentation website with automatic navigation, search index, sitemap, and the modern Fluid UI theme.
 
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**
+## Table of Contents
 
-- [Description](#description)
-  - [🚀 Features](#-features)
-  - [Included Plugins](#included-plugins)
-  - [Status](#status)
-  - [📦 Usage](#-usage)
-    - [Quick Start](#quick-start)
-  - [📚 Documentation](#-documentation)
-    - [Screenshoots of included themes](#screenshoots-of-included-themes)
-- [📄 License](#-license)
-- [🤝 Contributing](#-contributing)
-- [👤 Author](#-author)
-  - [Code Contributors](#code-contributors)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+- [Features](#features)
+- [Architecture](#architecture)
+- [Included Plugins](#included-plugins)
+- [Status](#status)
+- [Usage (GitHub Action)](#usage-github-action)
+- [Local Build & Tests](#local-build--tests)
+- [Documentation](#documentation)
+- [License](#license)
+- [Author](#author)
 
 ---
 
-# Description
+## Features
 
-Github Action for building and deploying static documentation websites directly within your GitHub workflows.
+- **C++23 Core & Dynamic Plugins:** Modular host (`gh_docs_bot`) plus 14 shared-library plugins (`plugin_*.so`) loaded at runtime via `dlopen`.
+- **Multi-Format Support:** Markdown (`md4c`), HTML fragments, AsciiDoc (via optional `asciidoctor` CLI), and ODT/DOCX (`pugixml` + `kuba--/zip`).
+- **Prebuilt Linux `x86_64` Releases:** `.github/workflows/release-appimage.yml` builds and smoke-tests `SSG_gh_docs_bot-x86_64.AppImage`, `plugins.tar.gz`, and `SHA256SUMS` natively on `ubuntu-24.04`.
+- **Dynamic Version Resolution (`action.yml`):** Supports an optional `version` input; pinned callers (`@vX.Y.Z`) automatically receive the matching release, while `@main` falls back to `releases/latest/download` with `SHA256SUMS` verification (see [ADR 0001](docs/adr/0001-dynamische-release-version-in-action-yml.md)).
+- **Modern Fluid UI Theme:** 10 themes using `light-dark()`, CSS Cascade Layers (`@layer`), `oklch()`, `color-mix(in oklab, ...)`, WCAG-checked contrasts (≥ 4.5:1), `:focus-visible`, `prefers-reduced-motion`, and `@media (forced-colors: active)`.
+- **Flexible Templating:** Uses [Inja](https://github.com/pantor/inja) (`include/inja.hpp`).
+- **Stateful CSS Minifier:** `include/plugins/css_minifier.hpp` minifies CSS without `std::regex`, preserving strings, `url(...)`, `calc(...)`, nested CSS, and descendant spaces before pseudo-selectors.
+- **Security & SBOMs:** Pinned MIT-licensed `FetchContent` dependencies (CMake 4.x compatible), CodeQL, Cppcheck, Clang-Tidy, and CycloneDX/SPDX SBOM generation on releases.
 
-A lightweight, high-performance Static Site Generator that converts a directory of content files into a static HTML website. It features recursive directory scanning, automatic navigation generation, modern templating, and automated asset management.
+## Architecture
 
-## 🚀 Features
+![Architecture](docs/diagrams/architecture.svg)
 
-- **High Performance**: Built with **C++23**, utilizing `md4c` for ultra-fast Markdown processing.
-- **Extensible Plugin System**: Modular architecture allowing dynamic content generation. Includes already a set of powerful built-in plugins
-- **Zero-Config Bundle**: The GitHub Action handles all dependencies, including **LLVM 21**, **CMake**, and **Ninja**.
-- **Customizable**: Uses [Inja](https://github.com/pantor/inja) for flexible HTML templating.
-- **Multi-Format Support**: Supports Markdown, HTML, AsciiDoc, ODT, and DOCX files.
-- **GH-Pages Templates**: Includes a set of beautiful and responsive templates for GitHub Pages.
-- **GitHub Pages Ready**: Optimized for deploying directly to `gh-pages`.
-- **Security Focused**: Includes built-in SBOM generation and security slices (via CDXGen/Atom integration in the repo).
+Full architecture documentation (arc42, D2/TALA diagrams, and Structurizr C4 System Context) lives in [docs/architecture/arc42.md](docs/architecture/arc42.md) and [docs/architecture/README.md](docs/architecture/README.md).
 
 ## Included Plugins
 
-| Name                        | Description                                                 |
-| :-------------------------- | :---------------------------------------------------------- |
-| **AsciiDoc Renderer**       | Renders `.adoc` files using `asciidoctor` CLI               |
-| **Breadcrumb Navigation**   | Generates breadcrumb HTML with folder links                 |
-| **Emoji Shortcodes**        | Replaces `shortcode` with HTML entities                     |
-| **HTML Renderer**           | Renders HTML files                                          |
-| **Info & Alerts**           | Processes GFM-style alerts and specific emojis              |
-| **Markdown Renderer**       | Renders Markdown files using `md4c`                         |
-| **Mermaid Diagram Support** | Renders `mermaid` code blocks as diagrams                   |
-| **Minifier**                | Minifies HTML and CSS output                                |
-| **office**                  | Parses ODT, DOCX files to HTML                              |
-| **Reading Time Calculator** | Estimates reading time for long content                     |
-| **Search Index Generator**  | Generates `search.json` for client-side search              |
-| **Shortcode Processor**     | Processes `shortcode` syntax                                |
-| **Sitemap Generator**       | Generates `sitemap.xml` and folder-based `index.html` files |
-| **TOC & Auto-ID Generator** | Generates Table of Contents and auto-ID headers             |
+| Name | Role | Description |
+| :--- | :--- | :--- |
+| `markdown` | Renderer | Renders `.md` files using `md4c` / `md4c-html` with event hooks |
+| `html` | Renderer | Injects `.htm` / `.html` content fragments |
+| `asciidoc` | Renderer | Renders `.adoc` files via the optional `asciidoctor` CLI |
+| `office` | Renderer | Parses `.odt` / `.docx` files via `pugixml` and `kuba--/zip` |
+| `toc` | Hook | Generates Table of Contents and auto-ID headings via MD4C hooks |
+| `breadcrumb` | Hook | Generates breadcrumb navigation HTML |
+| `emoji` | Hook | Replaces emoji shortcodes with HTML entities |
+| `info` | Hook | Processes GFM-style alerts and info boxes |
+| `mermaid` | Hook | Renders `mermaid` code blocks for client-side diagrams |
+| `reading_time` | Hook | Estimates reading time for long content |
+| `shortcode` | Hook | Processes shortcode syntax |
+| `search` | Post-Build | Generates `search.json` for client-side search |
+| `sitemap` | Post-Build | Generates `sitemap.xml` and folder-based `index.html` files |
+| `minify` | Post-Build | Minifies generated HTML and CSS (via `css_minifier.hpp`) |
 
 ## Status
 
+[![Build & Release AppImage](https://github.com/Zheng-Bote/gha_ghpages/actions/workflows/release-appimage.yml/badge.svg)](https://github.com/Zheng-Bote/gha_ghpages/actions/workflows/release-appimage.yml)
 [![C++ Quality & Security](https://github.com/Zheng-Bote/gha_ghpages/actions/workflows/quality_security.yml/badge.svg)](https://github.com/Zheng-Bote/gha_ghpages/actions/workflows/quality_security.yml)
 [![Release SBOM](https://github.com/Zheng-Bote/gha_ghpages/actions/workflows/sbom.yml/badge.svg)](https://github.com/Zheng-Bote/gha_ghpages/actions/workflows/sbom.yml)
 [![Manual gh_docs_bot Build](https://github.com/Zheng-Bote/gha_ghpages/actions/workflows/gh_docs_bot.yml/badge.svg)](https://github.com/Zheng-Bote/gha_ghpages/actions/workflows/gh_docs_bot.yml)
-[![GitHub release (latest by date)](https://img.shields.io/github/v/release/Zheng-Bote/gha_ghpages?logo=GitHub)](https://github.com/Zheng-Bote/gha_ghpages/releases)
 
-## 📦 Usage
+## Usage (GitHub Action)
 
-You can use this action in your own workflows to build your documentation site. It will compile the generator from source (ensuring the latest version) and run it against your documentation folder.
-
-### Quick Start
-
-Add the following step to your `.github/workflows/deploy.yml`:
+`action.yml` downloads the prebuilt Linux `x86_64` AppImage and `plugins.tar.gz` from GitHub Releases (no compilation inside your workflow), verifies `SHA256SUMS` when present, and generates the static site:
 
 ```yaml
 - name: Build and Generate Site
-  uses: Zheng-Bote/gha_ghpages@main
+  uses: Zheng-Bote/gha_ghpages@main # or pin a release tag, e.g. @v2.2.2
   with:
-    template: "theme/desktop/template.html" # Path to your HTML template
-    assets: "theme/tron/assets" # Path to your assets
-    output: "public" # Output directory
-    docs: "docs" # Directory with Markdown (*.md) and/or HTM (*.htm) files
-    base_path: "https://zheng-bote.github.io/gha_ghpages/" # your GitHub Pages URL
-    toc: "true" # Generate Table of Contents
-    plugins: "docs/plugins" # Path to your plugins
+    template: "theme/desktop/fluid_template.html"
+    assets: "theme/fluid/assets"
+    output: "public"
+    docs: "docs"
+    base_path: "https://zheng-bote.github.io/gha_ghpages/"
+    toc: "true"
+    # version: "v2.2.2" # optional override ('latest' or SemVer tag)
 ```
 
-> \[!TIP]
-> _see themes folder for examples_
+### Inputs (`action.yml`)
 
-## 📚 Documentation
+| Input | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `template` | no | `theme/desktop/fluid_template.html` | Path to the Inja HTML template |
+| `assets` | no | `theme/fluid/assets` | Directory containing CSS, JS, and image assets |
+| `output` | no | `public` | Output directory for generated HTML |
+| `docs` | no | `docs` | Input directory with documentation files |
+| `base_path` | no | `""` | Base path / URL for the generated site |
+| `toc` | no | `"true"` | Enable Table of Contents |
+| `version` | no | `""` | Release tag (e.g. `v2.2.2`) or `latest`; defaults to `github.action_ref` on `v*` tags, otherwise `latest` |
 
-For a comprehensive guide on how to configure inputs, set up your repository structure, and a full workflow example, please read our **[How-To Guide](docs/howtos/index.md)** or the **[GitHub Pages: Documentation](https://zheng-bote.github.io/gha_ghpages/)**.
+## Local Build & Tests
 
-### Screenshoots of included themes
+Requires a C++23 compiler (e.g. GCC 14 or Clang), CMake ≥ 3.23 (compatible with CMake 4.x), and `libcurl` development headers. Python 3 (stdlib) and Node.js are used for the static/JS tests.
 
-![Themes](theme/fluid/assets/img_tmp/themes_2.png)
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+python3 -m unittest discover -s tests -v
+```
 
-> \[!NOTE]
-> _see more screenshoots in_ [GitHub Pages: Documentation](https://zheng-bote.github.io/gha_ghpages/)
+Run the generator locally:
 
----
+```sh
+./build/gh_docs_bot theme/fluid/fluid.cfg docs
+```
 
-([back to top](#top))
+*(Note: `SiteBuilder::register_plugins()` currently expects `plugin_<name>.so`; on macOS CMake outputs `.dylib`. For Linux `x86_64` AppImage packaging, run `./create_appimage.sh` on Linux or trigger the `release-appimage.yml` GitHub Actions workflow.)*
 
-# 📄 License
+## Documentation
 
-Distributed under the MIT License. See LICENSE for more information.
+- **Architecture (arc42):** [EN](docs/architecture/arc42_en.md) · [DE](docs/architecture/arc42.md)
+- **Architecture Diagrams (D2 & C4 Index):** [docs/architecture/README.md](docs/architecture/README.md)
+- **Constitution & SDD Rules:** [constitution.md](constitution.md) · [AGENTS.md](AGENTS.md)
+- **User Guide:** [docs/howtos/User_Guide_v2.md](docs/howtos/User_Guide_v2.md)
+- **Run Locally:** [docs/howtos/SSG_locally.md](docs/howtos/SSG_locally.md)
+- **GitHub Action How-To:** [docs/howtos/Github_Action.htm](docs/howtos/Github_Action.htm)
+- **Plugin Dev Guide:** [docs/development/Plugin_dev_guide.md](docs/development/Plugin_dev_guide.md)
+- **Web Components Origin & Rebuild:** [docs/notes/web-components-origin.md](docs/notes/web-components-origin.md)
+- **Published Documentation:** [GitHub Pages](https://zheng-bote.github.io/gha_ghpages/)
+
+## License
+
+Distributed under the MIT License. See [LICENSE](LICENSE) for details.
 
 Copyright (c) 2026 ZHENG Robert
 
-# 🤝 Contributing
-
-Contributions are welcome! Please fork the repository and create a pull request.
-
-1. Fork the Project
-2. Create your Feature Branch (git checkout -b feature/AmazingFeature)
-3. Commit your Changes (git commit -m 'Add some AmazingFeature')
-4. Push to the Branch (git push origin feature/AmazingFeature)
-5. Open a Pull Request
-
-# 👤 Author
+## Author
 
 [![Zheng Robert - Core Development](https://img.shields.io/badge/Github-Zheng_Robert-black?logo=github)](https://www.github.com/Zheng-Bote)
-
-## Code Contributors
-
-![Contributors](https://img.shields.io/github/contributors/Zheng-Bote/gha_ghpages?color=dark-green)
-
----
-
-([back to top](#top))
-
-:vulcan_salute:

@@ -1,0 +1,91 @@
+vars: {
+  d2-config: {
+    layout-engine: tala
+    theme: 0
+    pad: 28
+  }
+}
+
+direction: down
+
+classes: {
+  step: {
+    style: {
+      fill: "#ffffff"
+      stroke: "#2d3142"
+      font-color: "#2d3142"
+      border-radius: 6
+    }
+  }
+  focal: {
+    style: {
+      fill: "#fff3ef"
+      stroke: "#bf4520"
+      stroke-width: 2
+      font-color: "#2d3142"
+      border-radius: 6
+    }
+  }
+  io: {
+    shape: cylinder
+    style: {
+      fill: "#e9ecef"
+      stroke: "#4f5d75"
+      font-color: "#2d3142"
+    }
+  }
+  stage: {
+    style: {
+      fill: "#f8f9fa"
+      stroke: "#bfc0c0"
+      font-color: "#4f5d75"
+      border-radius: 8
+    }
+  }
+}
+
+row1: "" {
+  style: { fill: transparent; stroke: transparent }
+  direction: right
+  input: "config.cfg\n+ docs/" { class: io }
+  init: "1. Initialisierung" {
+    class: stage
+    direction: right
+    cfg: "load_config()\n(inifile-cpp)" { class: step }
+    reg: "register_plugins()\n(dlopen plugin_*.so)" { class: step }
+    on_init: "on_init()\n+ Assets kopieren" { class: step }
+    cfg -> reg -> on_init
+  }
+  scan: "2. Scan" {
+    class: stage
+    direction: down
+    walk: "scan_directory()\n(ignoriert .* und assets/)" { class: step }
+    sort: "DirNode sortieren\n(get_renderer)" { class: step }
+    walk -> sort
+  }
+  input -> init.cfg: "liest"
+  init.on_init -> scan.walk: "startet"
+}
+
+row2: "" {
+  style: { fill: transparent; stroke: transparent }
+  direction: right
+  render: "3. Pro Datei" {
+    class: stage
+    direction: right
+    before: "on_before_render()" { class: step }
+    conv: "IRenderer::render()\n(+ MD4C-Hooks)" { class: focal }
+    after: "on_after_render()\n(TOC, Breadcrumb, ...)" { class: step }
+    tmpl: "Inja-Template\n+ write .html" { class: step }
+    before -> conv -> after -> tmpl
+  }
+  post: "4. Post-Build" {
+    class: stage
+    pb: "on_post_build()\n(search, sitemap, minify)" { class: focal }
+  }
+  out: "public/\n(HTML, CSS, JS,\nsearch.json, sitemap.xml)" { class: io }
+  render.tmpl -> post.pb: "nach letzter Datei"
+  post.pb -> out: "schreibt"
+}
+
+row1.scan.sort -> row2.render.before: "iteriert"

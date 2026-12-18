@@ -1,0 +1,80 @@
+vars: {
+  d2-config: {
+    layout-engine: tala
+    theme: 0
+    pad: 28
+  }
+}
+
+direction: down
+
+classes: {
+  node: {
+    style: {
+      fill: "#ffffff"
+      stroke: "#2d3142"
+      font-color: "#2d3142"
+      border-radius: 6
+    }
+  }
+  focal: {
+    style: {
+      fill: "#fff3ef"
+      stroke: "#bf4520"
+      stroke-width: 2
+      font-color: "#2d3142"
+      border-radius: 6
+    }
+  }
+  store: {
+    shape: cylinder
+    style: {
+      fill: "#e9ecef"
+      stroke: "#4f5d75"
+      font-color: "#2d3142"
+    }
+  }
+  zone: {
+    style: {
+      fill: "#f8f9fa"
+      stroke: "#bfc0c0"
+      font-color: "#4f5d75"
+      border-radius: 8
+    }
+  }
+}
+
+upper: "" {
+  style: { fill: transparent; stroke: transparent }
+  direction: right
+  release_ci: "GitHub Actions (ubuntu-24.04 x86_64)" {
+    class: zone
+    direction: right
+    build: "release-appimage.yml\n(gcc-14, ctest, unittest,\ncreate_appimage.sh, Smoke-Test)" { class: focal }
+    sbom: "sbom.yml\n(CycloneDX + SPDX)" { class: node }
+  }
+  releases: "GitHub Releases" {
+    class: store
+    label: "GitHub Releases\nAppImage · plugins.tar.gz\nSHA256SUMS · SBOMs"
+  }
+  release_ci.build -> releases: "lädt hoch"
+  release_ci.sbom -> releases: "hängt SBOMs an"
+}
+
+lower: "" {
+  style: { fill: transparent; stroke: transparent }
+  direction: right
+  consumer: "Consumer-Workflow (ubuntu-latest)" {
+    class: zone
+    direction: right
+    action: "action.yml\n(input / action_ref / latest\n+ sha256sum -c)" { class: focal }
+    run: "--appimage-extract\nLD_LIBRARY_PATH=.../usr/lib\nAppRun config.cfg docs" { class: node }
+    action -> run: "startet"
+  }
+  pages: "GitHub Pages\n(gh-pages Branch)" {
+    class: store
+  }
+  consumer.run -> pages: "veröffentlicht public/"
+}
+
+upper.releases -> lower.consumer.action: "liefert via HTTPS"

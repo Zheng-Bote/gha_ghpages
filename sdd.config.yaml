@@ -20,7 +20,7 @@ artifacts:
   docs:
     - "docs/notes"
   # Architekturdokumentation nach arc42 (sdd new --type arc42), zu jedem Release nachführen.
-  architecture: "docs/arc42.md"
+  architecture: "docs/architecture/arc42.md"
   # Initiative der Makro-Ebene mit den Anforderungen R-<n> (ADR 0009, nur bei pipeline: bmad).
   initiative: "docs/initiative.md"
 
