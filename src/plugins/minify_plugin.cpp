@@ -17,6 +17,7 @@
  */
 
 #include "core/interfaces.hpp"
+#include "plugins/css_minifier.hpp"
 #include <algorithm>
 #include <filesystem>
 #include <fstream>
@@ -75,23 +76,7 @@ private:
   }
 
   std::string minify_css(const std::string &input) {
-    std::string s = input;
-
-    // 1. Remove comments /* ... */
-    s = std::regex_replace(s, std::regex(R"(/\*[\s\S]*?\*/)"), "");
-
-    // 2. Normalize whitespace (newlines/tabs to space)
-    std::replace(s.begin(), s.end(), '\n', ' ');
-    std::replace(s.begin(), s.end(), '\r', ' ');
-    std::replace(s.begin(), s.end(), '\t', ' ');
-
-    // 3. Collapse multiple spaces
-    s = std::regex_replace(s, std::regex(R"(\s+)"), " ");
-
-    // 4. Remove space around delimiters { } : ; ,
-    s = std::regex_replace(s, std::regex(R"(\s*([{}:;,])\s*)"), "$1");
-
-    return s;
+    return ssg::plugins::minify_css(input);
   }
 
   std::string minify_html(const std::string &input) {
