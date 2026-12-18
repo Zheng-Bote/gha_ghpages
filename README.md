@@ -4,7 +4,7 @@
 ![Platform](https://img.shields.io/badge/platform-Linux_x86__64-lightgrey.svg)
 [![GitHub release (latest by date)](https://img.shields.io/github/v/release/Zheng-Bote/gha_ghpages?logo=GitHub)](https://github.com/Zheng-Bote/gha_ghpages/releases)
 
-**`gh_docs_bot`** is a C++23 Static Site Generator (SSG, `CMakeLists.txt` version `2.2.2`) with 14 dynamically loaded shared-library plugins and a reusable composite GitHub Action (`action.yml`). It converts Markdown, HTML fragments, AsciiDoc, and Office files (ODT/DOCX) into a static documentation website with automatic navigation, search index, sitemap, and the modern Fluid UI theme.
+**`gh_docs_bot`** is a C++23 Static Site Generator (SSG, `CMakeLists.txt` version `2.2.3`) with 14 dynamically loaded shared-library plugins and a reusable composite GitHub Action (`action.yml`). It converts Markdown, HTML fragments, AsciiDoc, and Office files (ODT/DOCX) into a static documentation website with automatic navigation, search index, sitemap, and the modern Fluid UI theme.
 
 ## Table of Contents
 
@@ -69,7 +69,7 @@ Full architecture documentation (arc42, D2/TALA diagrams, and Structurizr C4 Sys
 
 ```yaml
 - name: Build and Generate Site
-  uses: Zheng-Bote/gha_ghpages@main # or pin a release tag, e.g. @v2.2.2
+  uses: Zheng-Bote/gha_ghpages@main # or pin a release tag, e.g. @v2.2.3
   with:
     template: "theme/desktop/fluid_template.html"
     assets: "theme/fluid/assets"
@@ -77,7 +77,7 @@ Full architecture documentation (arc42, D2/TALA diagrams, and Structurizr C4 Sys
     docs: "docs"
     base_path: "https://zheng-bote.github.io/gha_ghpages/"
     toc: "true"
-    # version: "v2.2.2" # optional override ('latest' or SemVer tag)
+    # version: "v2.2.3" # optional override ('latest' or SemVer tag)
 ```
 
 ### Inputs (`action.yml`)
@@ -90,7 +90,7 @@ Full architecture documentation (arc42, D2/TALA diagrams, and Structurizr C4 Sys
 | `docs` | no | `docs` | Input directory with documentation files |
 | `base_path` | no | `""` | Base path / URL for the generated site |
 | `toc` | no | `"true"` | Enable Table of Contents |
-| `version` | no | `""` | Release tag (e.g. `v2.2.2`) or `latest`; defaults to `github.action_ref` on `v*` tags, otherwise `latest` |
+| `version` | no | `""` | Release tag (e.g. `v2.2.3`) or `latest`; defaults to `github.action_ref` on `v*` tags, otherwise `latest` |
 
 ## Local Build & Tests
 
