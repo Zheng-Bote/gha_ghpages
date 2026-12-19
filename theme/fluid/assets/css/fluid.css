@@ -726,18 +726,6 @@ h6 {
 
 /* --- Images --- */
 
-/*
-img {
-  display: block;
-  max-width: 100%;
-  max-height: 100vh; /* Fallback für ältere Browser */
-  max-height: 100dvh; /* Berücksichtigt mobile Browser-Leisten */
-  width: auto;
-  height: auto;
-  margin: 0 auto; /* Optional: zentriert das Bild horizontal */
-}
-*/
-
 /* =========================================================
    Lazy Loading Images
    ========================================================= */
