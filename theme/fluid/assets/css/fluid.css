@@ -726,6 +726,7 @@ h6 {
 
 /* --- Images --- */
 
+/*
 img {
   display: block;
   max-width: 100%;
@@ -735,7 +736,8 @@ img {
   height: auto;
   margin: 0 auto; /* Optional: zentriert das Bild horizontal */
 }
-   
+*/
+
 /* =========================================================
    Lazy Loading Images
    ========================================================= */
