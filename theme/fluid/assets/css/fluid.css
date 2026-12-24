@@ -1526,6 +1526,7 @@ blockquote {
 /* Inline Code */
 .site-main code:not(pre code) {
   font-family: var(--code-font-family, monospace);
+  font-size: var(--code-font-size, var(--font-size-small));
   color: var(--code-color, var(--color-primary));
   background: var(--code-background, var(--bg-alt));
   border: var(--code-border, 1px solid var(--border));
@@ -1537,6 +1538,7 @@ blockquote {
 /* Code Blocks (Pre) */
 .site-main pre {
   font-family: var(--code-font-family, monospace);
+  font-size: var(--code-font-size, var(--font-size-small));
   background: var(--bg-elevated); /* Fallback oder spezifisch */
   color: var(--text);
   border: var(--code-border, 1px solid var(--border));

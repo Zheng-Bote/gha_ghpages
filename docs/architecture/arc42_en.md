@@ -59,7 +59,7 @@ release: 2.2.3
 
 <img src="structurizr/SystemContext.svg" alt="C4 System Context" height="800" width="auto">
 
-<img src="structurizr/SystemContext-key.svg" alt="C4 System Context Legend" height="200" width="auto">
+<img src="structurizr/SystemContext-key.svg" alt="C4 System Context Legend" height="100" width="auto">
 
 *Difference from the D2 view:* The C4 view omits file/storage nodes and focuses on people (`Autor:in`, `Leser:in`), the system in scope, and the directly connected external software systems with protocol/technology annotations. *(Note: diagram labels are currently in German.)*
 

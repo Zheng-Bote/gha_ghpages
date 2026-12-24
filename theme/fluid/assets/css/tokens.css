@@ -75,6 +75,7 @@
     /* Base Code Tokens */
     --code-font-family:
       ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+    --code-font-size: var(--font-size-small);
     --code-text-shadow: none;
     --code-background: var(--bg-alt);
     --code-color: var(--color-accent-text);

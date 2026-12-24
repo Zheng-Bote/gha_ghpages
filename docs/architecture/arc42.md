@@ -59,7 +59,7 @@ release: 2.2.3
 
 <img src="structurizr/SystemContext.svg" alt="C4 System Context" height="800" width="auto">
 
-<img src="structurizr/SystemContext-key.svg" alt="C4 System Context Legende" height="200" width="auto">
+<img src="structurizr/SystemContext-key.svg" alt="C4 System Context Legende" height="100" width="auto">
 
 *Unterschied zur D2-Ansicht:* Die C4-Ansicht gruppiert Datenspeicher nicht als eigene Knoten, sondern fokussiert auf Personen (`Autor:in`, `Leser:in`), das zu entwickelnde System und die direkt angebundenen externen Softwaresysteme samt Protokoll-/Technologie-Annotationen.
 
