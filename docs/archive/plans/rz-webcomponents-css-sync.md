@@ -2,6 +2,10 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Table of Contents**
 
+  - [feature: rz-webcomponents-css-sync
+status: archived
+archive-after:
+release: 2.2.2](#feature-rz-webcomponents-css-sync%0Astatus-archived%0Aarchive-after%0Arelease-222)
 - [Plan — Web-Components: eingebettetes CSS in `rz-*.js` bereinigen und Herkunft dokumentieren (`rz-webcomponents-css-sync`)](#plan--web-components-eingebettetes-css-in-rz-js-bereinigen-und-herkunft-dokumentieren-rz-webcomponents-css-sync)
   - [Tasks](#tasks)
 

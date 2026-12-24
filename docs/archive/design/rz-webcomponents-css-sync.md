@@ -2,6 +2,7 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Table of Contents**
 
+  - [release: 2.2.2](#release-222)
 - [Tech Spec — Web-Components: eingebettetes CSS in `rz-*.js` bereinigen und Herkunft dokumentieren (`rz-webcomponents-css-sync`)](#tech-spec--web-components-eingebettetes-css-in-rz-js-bereinigen-und-herkunft-dokumentieren-rz-webcomponents-css-sync)
   - [Architektur](#architektur)
   - [Schnittstellen](#schnittstellen)

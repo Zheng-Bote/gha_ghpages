@@ -2,6 +2,7 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Table of Contents**
 
+  - [release: 2.2.2](#release-222)
 - [Tech Spec — Fluid CSS: Bugs, Kaskade und Barrierefreiheit beheben (`fluid-css-fixes`)](#tech-spec--fluid-css-bugs-kaskade-und-barrierefreiheit-beheben-fluid-css-fixes)
   - [Architektur](#architektur)
   - [Schnittstellen](#schnittstellen)

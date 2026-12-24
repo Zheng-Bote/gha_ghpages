@@ -2,6 +2,10 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Table of Contents**
 
+  - [feature: fluid-css-tokens
+status: archived
+archive-after:
+release: 2.2.2](#feature-fluid-css-tokens%0Astatus-archived%0Aarchive-after%0Arelease-222)
 - [Plan — Fluid CSS: Token-Konsolidierung, `light-dark()`, Kontraste und `@layer` (`fluid-css-tokens`)](#plan--fluid-css-token-konsolidierung-light-dark-kontraste-und-layer-fluid-css-tokens)
   - [Tasks](#tasks)
 

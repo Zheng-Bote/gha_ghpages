@@ -2,6 +2,7 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Table of Contents**
 
+  - [status: active](#status-active)
 - [Adopt-Bericht — gha_ghpages](#adopt-bericht--gha_ghpages)
   - [Reifegrad: L0](#reifegrad-l0)
   - [Inventar](#inventar)

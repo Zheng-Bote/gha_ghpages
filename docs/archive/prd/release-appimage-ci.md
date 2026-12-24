@@ -2,6 +2,7 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Table of Contents**
 
+  - [release: 2.2.2](#release-222)
 - [PRD — CI: Linux x86_64 AppImage & `plugins.tar.gz` bauen + dynamische `action.yml`-Version (`release-appimage-ci`)](#prd--ci-linux-x86_64-appimage--pluginstargz-bauen--dynamische-actionyml-version-release-appimage-ci)
   - [Problem](#problem)
   - [Ziel](#ziel)

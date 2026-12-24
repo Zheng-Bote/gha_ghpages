@@ -2,6 +2,10 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Table of Contents**
 
+  - [feature: release-appimage-ci
+status: archived
+archive-after:
+release: 2.2.2](#feature-release-appimage-ci%0Astatus-archived%0Aarchive-after%0Arelease-222)
 - [Plan — CI: Linux x86_64 AppImage & `plugins.tar.gz` bauen + dynamische `action.yml`-Version (`release-appimage-ci`)](#plan--ci-linux-x86_64-appimage--pluginstargz-bauen--dynamische-actionyml-version-release-appimage-ci)
   - [Tasks](#tasks)
 

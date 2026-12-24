@@ -2,6 +2,7 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Table of Contents**
 
+  - [release: 2.2.2](#release-222)
 - [Tech Spec — Core: Statische Medien/Bilder aus docs/ mitkopieren (`copy-doc-assets`)](#tech-spec--core-statische-medienbilder-aus-docs-mitkopieren-copy-doc-assets)
   - [Architektur](#architektur)
   - [Schnittstellen](#schnittstellen)

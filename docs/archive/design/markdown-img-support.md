@@ -2,6 +2,7 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Table of Contents**
 
+  - [release: 2.2.3](#release-223)
 - [Tech Spec — Markdown-Plugin: Bilder (`MD_SPAN_IMG`) als `<img>` rendern (`markdown-img-support`)](#tech-spec--markdown-plugin-bilder-md_span_img-als-img-rendern-markdown-img-support)
   - [Architektur](#architektur)
   - [Schnittstellen](#schnittstellen)

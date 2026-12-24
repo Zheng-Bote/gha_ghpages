@@ -2,6 +2,7 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Table of Contents**
 
+  - [release: 2.2.2](#release-222)
 - [PRD — Fluid CSS: Token-Konsolidierung, `light-dark()`, Kontraste und `@layer` (`fluid-css-tokens`)](#prd--fluid-css-token-konsolidierung-light-dark-kontraste-und-layer-fluid-css-tokens)
   - [Problem](#problem)
   - [Ziel](#ziel)

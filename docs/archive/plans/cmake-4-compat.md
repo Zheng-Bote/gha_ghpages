@@ -2,6 +2,10 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Table of Contents**
 
+  - [feature: cmake-4-compat
+status: archived
+archive-after:
+release: 2.2.2](#feature-cmake-4-compat%0Astatus-archived%0Aarchive-after%0Arelease-222)
 - [Plan — CMake 4.x: FetchContent-Abhängigkeiten aktualisieren und fest pinnen (`cmake-4-compat`)](#plan--cmake-4x-fetchcontent-abh%C3%A4ngigkeiten-aktualisieren-und-fest-pinnen-cmake-4-compat)
   - [Tasks](#tasks)
 

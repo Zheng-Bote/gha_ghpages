@@ -2,6 +2,10 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Table of Contents**
 
+  - [feature: fluid-css-fixes
+status: archived
+archive-after:
+release: 2.2.2](#feature-fluid-css-fixes%0Astatus-archived%0Aarchive-after%0Arelease-222)
 - [Plan — Fluid CSS: Bugs, Kaskade und Barrierefreiheit beheben (`fluid-css-fixes`)](#plan--fluid-css-bugs-kaskade-und-barrierefreiheit-beheben-fluid-css-fixes)
   - [Tasks](#tasks)
 

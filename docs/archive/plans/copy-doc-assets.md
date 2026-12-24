@@ -2,6 +2,10 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Table of Contents**
 
+  - [feature: copy-doc-assets
+status: archived
+archive-after:
+release: 2.2.2](#feature-copy-doc-assets%0Astatus-archived%0Aarchive-after%0Arelease-222)
 - [Plan — Core: Statische Medien/Bilder aus docs/ mitkopieren (`copy-doc-assets`)](#plan--core-statische-medienbilder-aus-docs-mitkopieren-copy-doc-assets)
   - [Tasks](#tasks)
 

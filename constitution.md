@@ -2,6 +2,7 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Table of Contents**
 
+  - [status: active](#status-active)
 - [Verfassung — gha_ghpages](#verfassung--gha_ghpages)
   - [Architektur/Layering](#architekturlayering)
   - [Security](#security)

@@ -2,6 +2,7 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Table of Contents**
 
+  - [release: 2.2.2](#release-222)
 - [PRD — CSS-Minifier: Leerzeichen vor Pseudo-Selektoren und in Strings erhalten (`minify-css-safety`)](#prd--css-minifier-leerzeichen-vor-pseudo-selektoren-und-in-strings-erhalten-minify-css-safety)
   - [Problem](#problem)
   - [Ziel](#ziel)

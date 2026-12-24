@@ -2,6 +2,7 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Table of Contents**
 
+  - [release: 2.2.3](#release-223)
 - [PRD — Markdown-Plugin: Bilder (`MD_SPAN_IMG`) als `<img>` rendern (`markdown-img-support`)](#prd--markdown-plugin-bilder-md_span_img-als-img-rendern-markdown-img-support)
   - [Problem](#problem)
   - [Ziel](#ziel)

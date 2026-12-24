@@ -2,6 +2,7 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Table of Contents**
 
+  - [release: 2.2.2](#release-222)
 - [PRD — Core: Statische Medien/Bilder aus docs/ mitkopieren (`copy-doc-assets`)](#prd--core-statische-medienbilder-aus-docs-mitkopieren-copy-doc-assets)
   - [Problem](#problem)
   - [Ziel](#ziel)

@@ -2,6 +2,10 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Table of Contents**
 
+  - [feature: markdown-img-support
+status: archived
+archive-after:
+release: 2.2.3](#feature-markdown-img-support%0Astatus-archived%0Aarchive-after%0Arelease-223)
 - [Plan — Markdown-Plugin: Bilder (`MD_SPAN_IMG`) als `<img>` rendern (`markdown-img-support`)](#plan--markdown-plugin-bilder-md_span_img-als-img-rendern-markdown-img-support)
   - [Tasks](#tasks)
 
