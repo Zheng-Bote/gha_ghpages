@@ -2,8 +2,15 @@
 
 The **Search Plugin** generates a client-side search index.
 
-<!-- START doctoc -->
-<!-- END doctoc -->
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [How it works](#how-it-works)
+- [Configuration](#configuration)
+- [Integration](#integration)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 ## How it works
 

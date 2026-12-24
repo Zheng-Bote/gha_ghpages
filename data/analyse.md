@@ -1,3 +1,16 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [CSS-Analyse: `theme/fluid/assets/css/`](#css-analyse-themefluidassetscss)
+  - [Kurzfazit](#kurzfazit)
+  - [1. Syntaxfehler & wirkungslose/fehlerhafte Regeln (Hohe Priorität)](#1-syntaxfehler--wirkungslosefehlerhafte-regeln-hohe-priorit%C3%A4t)
+  - [2. Konsistenz & Wartbarkeit (Mittlere Priorität)](#2-konsistenz--wartbarkeit-mittlere-priorit%C3%A4t)
+  - [3. Optimierungspotentiale (Accessibility, Farbe, Motion, Architektur)](#3-optimierungspotentiale-accessibility-farbe-motion-architektur)
+  - [4. Projektkontext](#4-projektkontext)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # CSS-Analyse: `theme/fluid/assets/css/`
 
 - **Stand:** 2026-12-18

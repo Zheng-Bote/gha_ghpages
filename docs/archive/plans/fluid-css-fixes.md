@@ -1,3 +1,12 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [Plan — Fluid CSS: Bugs, Kaskade und Barrierefreiheit beheben (`fluid-css-fixes`)](#plan--fluid-css-bugs-kaskade-und-barrierefreiheit-beheben-fluid-css-fixes)
+  - [Tasks](#tasks)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ---
 feature: fluid-css-fixes
 status: archived

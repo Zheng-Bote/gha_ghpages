@@ -5,8 +5,15 @@ Index der codebasierten Architekturdiagramme für `gha_ghpages` (`gh_docs_bot`).
 - **Stand:** 2026-12-18 (`448e7a1`)
 - **Hinweis:** Das kompakte Übersichts-SVG für die Root-`README.md` liegt unter [docs/diagrams/architecture.svg](../diagrams/architecture.svg).
 
-<!-- START doctoc -->
-<!-- END doctoc -->
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [Übersicht](#%C3%9Cbersicht)
+- [Quellen (Code-Belege)](#quellen-code-belege)
+- [Rendering](#rendering)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 ## Übersicht
 
