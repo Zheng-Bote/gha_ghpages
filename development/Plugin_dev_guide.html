@@ -92,7 +92,7 @@ Update your site config (e.g., <code>fluid.cfg</code>) to load the plugin:</p><p
 path=plugins
 enabled=markdown, html, toc, wordcount
 </code></pre><p>_Note: The name in <code>enabled</code> corresponds to the suffix of <code>libplugin_&lt;name&gt;.so</code>._</p><p><strong>Step 4: Use in Template</strong>
-In your HTML template:</p><pre><code>&lt;p&gt;Words: 424&lt;/p&gt;
+In your HTML template:</p><pre><code>&lt;p&gt;Words: 432&lt;/p&gt;
 </code></pre><h2 id="3-advanced-markdown-hooks-host-interaction">3. Advanced: Markdown Hooks & Host Interaction</h2><p>If your plugin needs to interact with the host (e.g., to trigger parsing events), it should accept <code>ssg::core::IPluginHost*</code> in the factory and constructor.</p><pre><code>class MyComplexPlugin : public core::IPlugin {
     core::IPluginHost&amp; host;
 public:
