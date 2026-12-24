@@ -2,6 +2,9 @@
 
 The **Markdown Plugin** is the core renderer for `.md` and `.markdown` files.
 
+<!-- START doctoc -->
+<!-- END doctoc -->
+
 ## How it works
 
 It uses the high-performance **md4c** library to parse GitHub Flavored Markdown (GFM).

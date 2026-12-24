@@ -2,6 +2,9 @@
 
 The **Breadcrumb Plugin** generates a navigation trail based on the site's directory structure.
 
+<!-- START doctoc -->
+<!-- END doctoc -->
+
 ## How it works
 
 The plugin analyzes the relative path of the current page and creates a sequence of links back to the root.

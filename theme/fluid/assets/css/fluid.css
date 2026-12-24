@@ -119,6 +119,15 @@ h6 {
   content: "» " / "";
 }
 
+img {
+  max-width: 100%;
+  object-fit: contain;
+}
+
+img:not([height]) {
+  height: auto;
+}
+
 } /* end @layer base */
 
 /* ---------------------------------------------------------

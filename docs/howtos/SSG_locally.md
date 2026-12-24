@@ -6,6 +6,9 @@ The gh_docs_bot is a custom C++ Static Site Generator (SSG) that allows you to b
 
 ---
 
+<!-- START doctoc -->
+<!-- END doctoc -->
+
 ## Usage
 
 `Usage: build/gh_docs_bot <path_to_config> <input_folder>`

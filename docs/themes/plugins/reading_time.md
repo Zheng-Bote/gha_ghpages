@@ -2,6 +2,9 @@
 
 The **Reading Time Plugin** estimates the reading time based on word count.
 
+<!-- START doctoc -->
+<!-- END doctoc -->
+
 ## How it works
 
 The plugin counts words in the raw content. If the count exceeds the `threshold`, it calculates the estimated time using the `wpm` (words per minute) setting.

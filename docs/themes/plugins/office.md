@@ -2,6 +2,9 @@
 
 The **Office Plugin** allows you to use Microsoft Word (`.docx`) and OpenDocument Text (`.odt`) files as source content for your static site.
 
+<!-- START doctoc -->
+<!-- END doctoc -->
+
 ## How it works
 
 The plugin intercepts files with `.odt` or `.docx` extensions:

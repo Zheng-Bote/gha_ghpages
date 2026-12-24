@@ -2,6 +2,9 @@
 
 The **Info Plugin** enhances your content by processing GFM (GitHub Flavored Markdown) alerts and standard emoji codes.
 
+<!-- START doctoc -->
+<!-- END doctoc -->
+
 ## Features
 
 ### 1. GFM Alerts

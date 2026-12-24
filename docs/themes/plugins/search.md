@@ -2,6 +2,9 @@
 
 The **Search Plugin** generates a client-side search index.
 
+<!-- START doctoc -->
+<!-- END doctoc -->
+
 ## How it works
 
 1. It collects titles, URLs, and plain-text content from all pages.

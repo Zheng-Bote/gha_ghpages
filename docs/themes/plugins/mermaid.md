@@ -2,6 +2,9 @@
 
 The **Mermaid Plugin** enables rendering of diagrams and flowcharts using [Mermaid.js](https://mermaid.js.org/).
 
+<!-- START doctoc -->
+<!-- END doctoc -->
+
 ## How it works
 
 1. It detects Markdown code blocks tagged with `mermaid`.

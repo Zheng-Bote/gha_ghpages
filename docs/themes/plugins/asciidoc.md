@@ -2,6 +2,9 @@
 
 The **AsciiDoc Plugin** allows you to use `.adoc` and `.asciidoc` files as source content.
 
+<!-- START doctoc -->
+<!-- END doctoc -->
+
 ## How it works
 
 The plugin uses the `asciidoctor` command-line tool to render files into HTML fragments.

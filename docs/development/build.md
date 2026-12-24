@@ -2,6 +2,9 @@
 
 This document describes how to build the `gh_docs_bot` application from source and lists the necessary dependencies.
 
+<!-- START doctoc -->
+<!-- END doctoc -->
+
 ## Prerequisites
 
 Before building the project, ensure that your development environment meets the following requirements:

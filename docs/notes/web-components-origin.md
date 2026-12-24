@@ -3,6 +3,9 @@
 - **Stand:** 2026-12-18 (Issue #8, `rz-webcomponents-css-sync`)
 - **Zielordner:** `theme/fluid/assets/js/`
 
+<!-- START doctoc -->
+<!-- END doctoc -->
+
 ## Übersicht
 
 Die Web-Components im Fluid-Theme stammen aus zwei Gruppen:

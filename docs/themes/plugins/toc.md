@@ -2,6 +2,9 @@
 
 The **Table of Contents (TOC) Plugin** automatically generates a hierarchical list of headings.
 
+<!-- START doctoc -->
+<!-- END doctoc -->
+
 ## How it works
 
 The plugin scans the rendered content for `H2`, `H3`, and `H4` tags, generates unique IDs for them, and builds a nested list.

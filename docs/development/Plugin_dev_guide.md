@@ -6,6 +6,9 @@ The SSG is designed to be extended via Plugins using **Shared Libraries** (`.so`
 2. Hook into the **Build Lifecycle** to modify metadata or content.
 3. Hook into the **Markdown Parsing** events (Low-Level).
 
+<!-- START doctoc -->
+<!-- END doctoc -->
+
 ## 1. The `IPlugin` Interface
 
 All plugins must inherit from `ssg::core::IPlugin` defined in `include/core/interfaces.hpp`.

@@ -1,5 +1,8 @@
 # User Guide
 
+<!-- START doctoc -->
+<!-- END doctoc -->
+
 ## 1. Prerequisites
 
 - **OS:** Linux (tested), Windows/macOS (should work).

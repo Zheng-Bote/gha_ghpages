@@ -4,6 +4,9 @@ The **Emoji Shortcodes Plugin** enables the use of intuitive text shortcuts (lik
 
 This works globally in your **Markdown files** (`.md`) as well as in **HTML templates** (`.html`).
 
+<!-- START doctoc -->
+<!-- END doctoc -->
+
 ## Mechanism
 
 The plugin scans the rendered HTML code for the pattern `:shortcode:` and replaces known keywords with their corresponding HTML entities (e.g., `&#128512;`).

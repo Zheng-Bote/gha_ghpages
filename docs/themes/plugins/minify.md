@@ -2,6 +2,9 @@
 
 The **Minify Plugin** reduces the file size of the generated site by removing unnecessary characters.
 
+<!-- START doctoc -->
+<!-- END doctoc -->
+
 ## How it works
 
 After the build is complete, the plugin scans the output directory:

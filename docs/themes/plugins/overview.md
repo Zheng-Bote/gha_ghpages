@@ -2,6 +2,9 @@
 
 Plugins are the way to extend the functionality of the static site generator. they are implemented as shared libraries that are loaded at runtime.
 
+<!-- START doctoc -->
+<!-- END doctoc -->
+
 ## Included Plugins
 
 | Name                        | Description                                                 |

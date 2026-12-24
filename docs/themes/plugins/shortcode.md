@@ -2,6 +2,9 @@
 
 The **Shortcode Plugin** provides a powerful syntax for embedding dynamic components using `[[ name: args ]]`.
 
+<!-- START doctoc -->
+<!-- END doctoc -->
+
 ## Syntax
 
 ```text

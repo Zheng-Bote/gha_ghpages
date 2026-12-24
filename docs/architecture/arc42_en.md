@@ -10,6 +10,9 @@ release: 2.2.3
 
 ---
 
+<!-- START doctoc -->
+<!-- END doctoc -->
+
 ## 1. Introduction and Goals
 
 ### 1.1 Requirements Overview
@@ -45,7 +48,7 @@ release: 2.2.3
 
 ### 3.1 Business and Technical Context (D2)
 
-![System Context (D2)](00-system-context.svg)
+<img src="00-system-context.svg" alt="System Context (D2)" height="800" width="auto">
 
 - **Inputs:** `gh_docs_bot` reads an INI configuration file (`config.cfg`), the recursive content directory (`docs/`), and an HTML template plus static assets from `theme/`.
 - **Optional external dependency:** Only when the `asciidoc` plugin is enabled and `.adoc` files are present does `asciidoc_plugin.cpp` invoke the external `asciidoctor` CLI via `popen`.
@@ -54,9 +57,9 @@ release: 2.2.3
 
 ### 3.2 C4 System Context (Structurizr)
 
-![C4 System Context](structurizr/SystemContext.svg)
+<img src="structurizr/SystemContext.svg" alt="C4 System Context" height="800" width="auto">
 
-![C4 System Context Legend](structurizr/SystemContext-key.svg)
+<img src="structurizr/SystemContext-key.svg" alt="C4 System Context Legend" height="200" width="auto">
 
 *Difference from the D2 view:* The C4 view omits file/storage nodes and focuses on people (`Autor:in`, `Leser:in`), the system in scope, and the directly connected external software systems with protocol/technology annotations. *(Note: diagram labels are currently in German.)*
 
@@ -73,7 +76,7 @@ release: 2.2.3
 
 ## 5. Building Block View
 
-![Building Block View Level 1](01-building-blocks.svg)
+<img src="01-building-blocks.svg" alt="Building Block View Level 1" height="800" width="auto">
 
 - **Host Process (`gh_docs_bot`):** `src/main.cpp` parses the two CLI arguments (`<config_file> <input_dir>`), instantiates `SiteBuilder` (`src/core/site_builder.cpp`), and calls `register_plugins()` and `build()`. `PluginManager` (`include/core/plugin_manager.hpp`) implements `IPluginHost`, manages `dlopen`/`dlclose` handles via RAII, and dispatches hooks to all loaded plugins.
 - **Interfaces & Data Model:** `include/core/interfaces.hpp` defines `IPlugin`, `IRenderer`, `IPluginHost`, and the C factory types `create_plugin`/`destroy_plugin`. `include/model/context.hpp` provides `SiteContext`, `PageContext`, and `Header` as pure context structs (`nlohmann::json` for configuration and page metadata).
@@ -100,7 +103,7 @@ release: 2.2.3
 
 ## 6. Runtime View
 
-![Build Pipeline](02-build-pipeline.svg)
+<img src="02-build-pipeline.svg" alt="Build Pipeline" height="800" width="auto">
 
 - **1. Initialization:** `SiteBuilder::load_config()` parses `config.cfg` (`template`, `output`, `assets`, `base_path`, `[plugins]` `path`/`enabled`). `register_plugins()` loads each enabled plugin as `plugin_<name>.so` via `dlopen(..., RTLD_NOW)` and invokes `create_plugin(this)`. Then `on_init(site_ctx)` is dispatched, the output directory is recreated, and `assets/` is copied recursively.
 - **2. Scan:** `scan_directory()` traverses `source_root` recursively, ignores hidden entries (`.*`) and directories named `assets`, checks supported extensions via `plugin_manager.get_renderer(ext)`, and sorts folders and files alphabetically into `DirNode`.
@@ -111,7 +114,7 @@ release: 2.2.3
 
 ## 7. Deployment View
 
-![Deployment View](03-deployment.svg)
+<img src="03-deployment.svg" alt="Deployment View" height="800" width="auto">
 
 - **Release Build (`.github/workflows/release-appimage.yml`):** Runs natively on `ubuntu-24.04` (`x86_64`) on `release: [published]` and `workflow_dispatch`. The `build` job (`contents: read`) compiles with `gcc-14`/`g++-14`, runs `ctest` and `python3 -m unittest discover -s tests`, creates `SSG_gh_docs_bot-x86_64.AppImage` and `plugins.tar.gz` via `SKIP_BUILD=1 ./create_appimage.sh` (with `APPIMAGE_EXTRACT_AND_RUN=1`, no FUSE required), writes `SHA256SUMS`, and executes a smoke test (`--appimage-extract` + `AppRun`).
 - **Publish & SBOM:** On `release: [published]`, the `publish` job (`contents: write`) uploads all three files via `gh release upload ... --clobber`. In parallel, `.github/workflows/sbom.yml` generates CycloneDX and SPDX SBOMs and attaches them to the same release.

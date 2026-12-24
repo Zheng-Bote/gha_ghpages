@@ -10,6 +10,9 @@ release: 2.2.3
 
 ---
 
+<!-- START doctoc -->
+<!-- END doctoc -->
+
 ## 1. Einführung und Ziele
 
 ### 1.1 Aufgabenstellung
@@ -45,7 +48,7 @@ release: 2.2.3
 
 ### 3.1 Fachlicher und technischer Kontext (D2)
 
-![Systemkontext (D2)](00-system-context.svg)
+<img src="00-system-context.svg" alt="Systemkontext (D2)" height="800" width="auto">
 
 - **Eingaben:** `gh_docs_bot` liest eine INI-Konfigurationsdatei (`config.cfg`), das rekursive Inhaltsverzeichnis (`docs/`) sowie ein HTML-Template und statische Assets aus `theme/`.
 - **Optionale externe Abhängigkeit:** Nur wenn das `asciidoc`-Plugin aktiviert ist und `.adoc`-Dateien vorliegen, ruft `asciidoc_plugin.cpp` die externe `asciidoctor`-CLI via `popen` auf.
@@ -54,9 +57,9 @@ release: 2.2.3
 
 ### 3.2 C4 System Context (Structurizr)
 
-![C4 System Context](structurizr/SystemContext.svg)
+<img src="structurizr/SystemContext.svg" alt="C4 System Context" height="800" width="auto">
 
-![C4 System Context Legende](structurizr/SystemContext-key.svg)
+<img src="structurizr/SystemContext-key.svg" alt="C4 System Context Legende" height="200" width="auto">
 
 *Unterschied zur D2-Ansicht:* Die C4-Ansicht gruppiert Datenspeicher nicht als eigene Knoten, sondern fokussiert auf Personen (`Autor:in`, `Leser:in`), das zu entwickelnde System und die direkt angebundenen externen Softwaresysteme samt Protokoll-/Technologie-Annotationen.
 
@@ -73,7 +76,7 @@ release: 2.2.3
 
 ## 5. Bausteinsicht
 
-![Bausteinsicht Ebene 1](01-building-blocks.svg)
+<img src="01-building-blocks.svg" alt="Bausteinsicht Ebene 1" height="800" width="auto">
 
 - **Host-Prozess (`gh_docs_bot`):** `src/main.cpp` liest die beiden CLI-Argumente (`<config_file> <input_dir>`), instanziiert `SiteBuilder` (`src/core/site_builder.cpp`) und ruft `register_plugins()` sowie `build()` auf. `PluginManager` (`include/core/plugin_manager.hpp`) implementiert `IPluginHost`, verwaltet `dlopen`/`dlclose`-Handles per RAII und verteilt Hooks an alle geladenen Plugins.
 - **Schnittstellen & Datenmodell:** `include/core/interfaces.hpp` definiert `IPlugin`, `IRenderer`, `IPluginHost` sowie die C-Fabriktypen `create_plugin`/`destroy_plugin`. `include/model/context.hpp` stellt `SiteContext`, `PageContext` und `Header` als reine Kontextstrukturen bereit (`nlohmann::json` für Konfiguration und Seiten-Metadaten).
@@ -100,7 +103,7 @@ release: 2.2.3
 
 ## 6. Laufzeitsicht
 
-![Build-Pipeline](02-build-pipeline.svg)
+<img src="02-build-pipeline.svg" alt="Build-Pipeline" height="800" width="auto">
 
 - **1. Initialisierung:** `SiteBuilder::load_config()` parst `config.cfg` (`template`, `output`, `assets`, `base_path`, `[plugins]` `path`/`enabled`). `register_plugins()` lädt jedes aktivierte Plugin als `plugin_<name>.so` via `dlopen(..., RTLD_NOW)` und ruft `create_plugin(this)` auf. Anschließend wird `on_init(site_ctx)` verteilt, das Ausgabeverzeichnis neu angelegt und `assets/` rekursiv kopiert.
 - **2. Scan:** `scan_directory()` traversiert `source_root` rekursiv, ignoriert versteckte Einträge (`.*`) sowie Verzeichnisse namens `assets`, prüft unterstützte Endungen über `plugin_manager.get_renderer(ext)` und sortiert Ordner und Dateien alphabetisch in `DirNode`.
@@ -111,7 +114,7 @@ release: 2.2.3
 
 ## 7. Verteilungssicht
 
-![Verteilungssicht](03-deployment.svg)
+<img src="03-deployment.svg" alt="Verteilungssicht" height="800" width="auto">
 
 - **Release-Build (`.github/workflows/release-appimage.yml`):** Läuft nativ auf `ubuntu-24.04` (`x86_64`) bei `release: [published]` und `workflow_dispatch`. Der `build`-Job (`contents: read`) kompiliert mit `gcc-14`/`g++-14`, führt `ctest` und `python3 -m unittest discover -s tests` aus, erzeugt via `SKIP_BUILD=1 ./create_appimage.sh` (mit `APPIMAGE_EXTRACT_AND_RUN=1`, ohne FUSE) `SSG_gh_docs_bot-x86_64.AppImage` und `plugins.tar.gz`, erstellt `SHA256SUMS` und führt einen Smoke-Test (`--appimage-extract` + `AppRun`) durch.
 - **Publish & SBOM:** Bei `release: [published]` lädt der `publish`-Job (`contents: write`) die drei Dateien per `gh release upload ... --clobber` hoch. Parallel erzeugt `.github/workflows/sbom.yml` CycloneDX- und SPDX-SBOMs und hängt sie an dasselbe Release an.

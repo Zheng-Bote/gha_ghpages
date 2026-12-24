@@ -2,6 +2,9 @@
 
 The **Sitemap Plugin** generates both XML and HTML sitemaps.
 
+<!-- START doctoc -->
+<!-- END doctoc -->
+
 ## How it works
 
 The plugin tracks all rendered pages and generates:
