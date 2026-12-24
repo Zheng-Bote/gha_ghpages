@@ -1,3 +1,17 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [PRD — CI: Linux x86_64 AppImage & `plugins.tar.gz` bauen + dynamische `action.yml`-Version (`release-appimage-ci`)](#prd--ci-linux-x86_64-appimage--pluginstargz-bauen--dynamische-actionyml-version-release-appimage-ci)
+  - [Problem](#problem)
+  - [Ziel](#ziel)
+  - [Nutzer](#nutzer)
+  - [Umfang](#umfang)
+  - [Nicht-Ziele](#nicht-ziele)
+  - [Akzeptanzkriterien](#akzeptanzkriterien)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ---
 feature: release-appimage-ci
 status: archived

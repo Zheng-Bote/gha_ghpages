@@ -1,3 +1,29 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [Changelog](#changelog)
+  - [[Unreleased]](#unreleased)
+  - [[2.2.3] - 2026-12-18](#223---2026-12-18)
+    - [Fixed](#fixed)
+    - [Changed](#changed)
+  - [[2.2.2] - 2026-12-18](#222---2026-12-18)
+    - [Added](#added)
+    - [Changed](#changed-1)
+    - [Fixed](#fixed-1)
+    - [Removed](#removed)
+  - [[2.1.0] - 2026-02-08](#210---2026-02-08)
+    - [Changed](#changed-2)
+  - [[2.0.0] - 2026-02-04](#200---2026-02-04)
+  - [[1.9.0] - 2026-02-01](#190---2026-02-01)
+    - [Added](#added-1)
+  - [[1.8.0] - 2026-01-13](#180---2026-01-13)
+    - [Added](#added-2)
+  - [[1.0.0] - 2026-01-12](#100---2026-01-12)
+    - [Added](#added-3)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Changelog
 
 All notable changes to this project will be documented in this file.

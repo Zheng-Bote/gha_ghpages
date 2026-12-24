@@ -1,3 +1,17 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [Tech Spec — Markdown-Plugin: Bilder (`MD_SPAN_IMG`) als `<img>` rendern (`markdown-img-support`)](#tech-spec--markdown-plugin-bilder-md_span_img-als-img-rendern-markdown-img-support)
+  - [Architektur](#architektur)
+  - [Schnittstellen](#schnittstellen)
+  - [Datenmodell](#datenmodell)
+  - [Umsetzung der Akzeptanzkriterien](#umsetzung-der-akzeptanzkriterien)
+  - [Sicherheit](#sicherheit)
+  - [Offene Punkte](#offene-punkte)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ---
 feature: markdown-img-support
 status: archived

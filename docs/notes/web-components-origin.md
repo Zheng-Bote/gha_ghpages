@@ -3,8 +3,16 @@
 - **Stand:** 2026-12-18 (Issue #8, `rz-webcomponents-css-sync`)
 - **Zielordner:** `theme/fluid/assets/js/`
 
-<!-- START doctoc -->
-<!-- END doctoc -->
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [Übersicht](#%C3%9Cbersicht)
+- [Quell-Repository & Lücke](#quell-repository--l%C3%BCcke)
+- [Durchgeführte Bereinigung (Issue #8)](#durchgef%C3%BChrte-bereinigung-issue-8)
+- [Künftiger Rebuild-Prozess](#k%C3%BCnftiger-rebuild-prozess)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 ## Übersicht
 

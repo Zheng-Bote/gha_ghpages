@@ -4,8 +4,17 @@ The **Emoji Shortcodes Plugin** enables the use of intuitive text shortcuts (lik
 
 This works globally in your **Markdown files** (`.md`) as well as in **HTML templates** (`.html`).
 
-<!-- START doctoc -->
-<!-- END doctoc -->
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [Mechanism](#mechanism)
+- [GitHub Alert Semantics](#github-alert-semantics)
+- [Standard Sets](#standard-sets)
+  - [Usage Example](#usage-example)
+- [Configuration](#configuration)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 ## Mechanism
 

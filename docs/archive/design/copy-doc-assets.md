@@ -1,3 +1,17 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [Tech Spec — Core: Statische Medien/Bilder aus docs/ mitkopieren (`copy-doc-assets`)](#tech-spec--core-statische-medienbilder-aus-docs-mitkopieren-copy-doc-assets)
+  - [Architektur](#architektur)
+  - [Schnittstellen](#schnittstellen)
+  - [Datenmodell](#datenmodell)
+  - [Umsetzung der Akzeptanzkriterien](#umsetzung-der-akzeptanzkriterien)
+  - [Sicherheit](#sicherheit)
+  - [Offene Punkte](#offene-punkte)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ---
 feature: copy-doc-assets
 status: archived

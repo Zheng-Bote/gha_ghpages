@@ -2,8 +2,17 @@
 
 The **Table of Contents (TOC) Plugin** automatically generates a hierarchical list of headings.
 
-<!-- START doctoc -->
-<!-- END doctoc -->
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [How it works](#how-it-works)
+- [Variables (Template)](#variables-template)
+- [Legacy Support](#legacy-support)
+- [Configuration](#configuration)
+- [Example Usage](#example-usage)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 ## How it works
 

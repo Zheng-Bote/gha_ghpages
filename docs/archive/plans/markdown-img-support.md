@@ -1,3 +1,12 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [Plan — Markdown-Plugin: Bilder (`MD_SPAN_IMG`) als `<img>` rendern (`markdown-img-support`)](#plan--markdown-plugin-bilder-md_span_img-als-img-rendern-markdown-img-support)
+  - [Tasks](#tasks)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ---
 feature: markdown-img-support
 status: archived

@@ -1,3 +1,12 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [Plan — Fluid CSS: Token-Konsolidierung, `light-dark()`, Kontraste und `@layer` (`fluid-css-tokens`)](#plan--fluid-css-token-konsolidierung-light-dark-kontraste-und-layer-fluid-css-tokens)
+  - [Tasks](#tasks)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ---
 feature: fluid-css-tokens
 status: archived

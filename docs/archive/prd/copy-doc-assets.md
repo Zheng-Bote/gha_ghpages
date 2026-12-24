@@ -1,3 +1,17 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [PRD — Core: Statische Medien/Bilder aus docs/ mitkopieren (`copy-doc-assets`)](#prd--core-statische-medienbilder-aus-docs-mitkopieren-copy-doc-assets)
+  - [Problem](#problem)
+  - [Ziel](#ziel)
+  - [Nutzer](#nutzer)
+  - [Umfang](#umfang)
+  - [Nicht-Ziele](#nicht-ziele)
+  - [Akzeptanzkriterien](#akzeptanzkriterien)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ---
 feature: copy-doc-assets
 status: archived
