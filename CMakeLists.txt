@@ -86,10 +86,22 @@ target_include_directories(${PROJECT_NAME} PRIVATE
 
 target_link_libraries(${PROJECT_NAME} PRIVATE 
     nlohmann_json::nlohmann_json 
-    dl
+    ${CMAKE_DL_LIBS}
+)
+
+# File suffix of the plugins on this platform (.so, .dylib)
+target_compile_definitions(${PROJECT_NAME} PRIVATE
+    GHA_PLUGIN_SUFFIX="${CMAKE_SHARED_LIBRARY_SUFFIX}"
 )
 
 # --- Plugins ---
+
+# macOS: installed plugins (bin/plugins) find md4c, zip and pugixml in the lib directory.
+# On Linux create_appimage.sh and action.yml take care of this.
+include(GNUInstallDirs)
+if(APPLE)
+    set(CMAKE_INSTALL_RPATH "@loader_path/../../${CMAKE_INSTALL_LIBDIR}")
+endif()
 
 # Office Plugin (ODT/DOCX)
 add_library(plugin_office SHARED src/plugins/office_plugin.cpp)
@@ -255,5 +267,12 @@ if(BUILD_TESTING)
     target_link_libraries(test_markdown_img PRIVATE md4c nlohmann_json::nlohmann_json)
     target_compile_options(test_markdown_img PRIVATE -Wall -Wextra -Wpedantic -Wno-unused-parameter)
     add_test(NAME test_markdown_img COMMAND test_markdown_img)
+
+    find_package(Python3 COMPONENTS Interpreter)
+    if(Python3_FOUND)
+        add_test(NAME smoke_plugins
+            COMMAND Python3::Interpreter "${CMAKE_CURRENT_SOURCE_DIR}/tests/smoke_plugins.py"
+                $<TARGET_FILE:${PROJECT_NAME}> "${CMAKE_BINARY_DIR}/plugins")
+    endif()
 endif()
 

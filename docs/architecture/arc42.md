@@ -45,7 +45,7 @@ release: 2.2.3
 
 | Priorität | Qualitätsziel | Konkrete Ausprägung / Beleg |
 |---|---|---|
-| 1 | **Erweiterbarkeit & Entkopplung** | Host-Binary (`gh_docs_bot`) und 14 Plugins (`plugin_*.so`) sind über `IPlugin`/`IRenderer`/`IPluginHost` getrennt und werden zur Laufzeit per `dlopen` geladen. |
+| 1 | **Erweiterbarkeit & Entkopplung** | Host-Binary (`gh_docs_bot`) und 14 Plugins (`plugin_*.so`, unter macOS `.dylib`) sind über `IPlugin`/`IRenderer`/`IPluginHost` getrennt und werden zur Laufzeit per `dlopen` geladen. |
 | 2 | **Reproduzierbarkeit & Lieferkettensicherheit** | Alle `FetchContent`-Abhängigkeiten sind auf feste MIT-lizenzierte Tags/Commit-SHAs gepinnt (`CMakeLists.txt`); Releases liefern `SHA256SUMS` sowie CycloneDX-/SPDX-SBOMs. |
 | 3 | **Barrierefreiheit & Modernes Web** | Fluid-Theme nutzt `light-dark()`, `@layer`, `:focus-visible`, `prefers-reduced-motion`, `@media (forced-colors: active)` und geprüfte WCAG-1.4.3-Kontraste (≥ 4,5:1 über alle 10 Themes in Light/Dark). |
 | 4 | **Schnelle, wartbare Nutzung in CI** | `action.yml` lädt vorkompilierte Linux-`x86_64`-Artefakte statt bei jedem Lauf neu zu kompilieren; 3-Stufen-Versionsauflösung (ADR 0001). |
@@ -89,7 +89,7 @@ release: 2.2.3
 
 ## 4. Lösungsstrategie
 
-- **Modulare Plugin-Architektur:** Statt eines Monolithen orchestriert `SiteBuilder` einen `PluginManager`, der aktivierte Plugins (`plugin_<name>.so`) zur Laufzeit lädt. Jeder Dateityp (`.md`, `.htm`/`.html`, `.adoc`, `.odt`/`.docx`) wird über `IRenderer` angebunden; Querschnittsfunktionen nutzen Lifecycle- und MD4C-Event-Hooks.
+- **Modulare Plugin-Architektur:** Statt eines Monolithen orchestriert `SiteBuilder` einen `PluginManager`, der aktivierte Plugins (`plugin_<name>.so`, unter macOS `.dylib`) zur Laufzeit lädt. Jeder Dateityp (`.md`, `.htm`/`.html`, `.adoc`, `.odt`/`.docx`) wird über `IRenderer` angebunden; Querschnittsfunktionen nutzen Lifecycle- und MD4C-Event-Hooks.
 - **Event-basiertes Markdown-Rendering & zustandsbasierter CSS-Minifier:** TOC- und Auto-ID-Generierung hängen direkt an MD4C-Parser-Events (kein fragiles HTML-Regex). `include/plugins/css_minifier.hpp` ersetzt Regex-Minifizierung durch einen zustandsbasierten Scanner mit balanciertem Lookahead (erhält Nachfahren-Kombinatoren vor `:`, Strings und `url(...)`).
 - **Modernes, abhängigkeitsfreies Fluid-Theme:** `theme/fluid/assets/css/` nutzt Baseline-Widely-Available-Features (`light-dark()`, `@layer`, `oklch()`, `color-mix(in oklab, ...)`, `:focus-visible`, `prefers-reduced-motion`, `@media (forced-colors: active)`) ohne CSS-Build-Step.
 - **Vorkompilierte Linux-`x86_64`-Releases:** `.github/workflows/release-appimage.yml` baut und testet AppImage + `plugins.tar.gz` + `SHA256SUMS` nativ auf `ubuntu-24.04` und lädt sie automatisch bei `release: [published]` hoch.
@@ -127,7 +127,7 @@ release: 2.2.3
 
 <img src="02-build-pipeline.svg" alt="Build-Pipeline" height="800" width="auto">
 
-- **1. Initialisierung:** `SiteBuilder::load_config()` parst `config.cfg` (`template`, `output`, `assets`, `base_path`, `[plugins]` `path`/`enabled`). `register_plugins()` lädt jedes aktivierte Plugin als `plugin_<name>.so` via `dlopen(..., RTLD_NOW)` und ruft `create_plugin(this)` auf. Anschließend wird `on_init(site_ctx)` verteilt, das Ausgabeverzeichnis neu angelegt und `assets/` rekursiv kopiert.
+- **1. Initialisierung:** `SiteBuilder::load_config()` parst `config.cfg` (`template`, `output`, `assets`, `base_path`, `[plugins]` `path`/`enabled`). `register_plugins()` lädt jedes aktivierte Plugin als `plugin_<name>.so` (unter macOS `.dylib`) via `dlopen(..., RTLD_NOW)` und ruft `create_plugin(this)` auf. Anschließend wird `on_init(site_ctx)` verteilt, das Ausgabeverzeichnis neu angelegt und `assets/` rekursiv kopiert.
 - **2. Scan:** `scan_directory()` traversiert `source_root` rekursiv, ignoriert versteckte Einträge (`.*`) sowie Verzeichnisse namens `assets`, prüft unterstützte Endungen über `plugin_manager.get_renderer(ext)` und sortiert Ordner und Dateien alphabetisch in `DirNode`.
 - **3. Pro Datei:** `process_node()` / `process_file()` ruft `on_before_render(page_ctx)`, rendert den Inhalt über `IRenderer::render(page_ctx)` (bei Markdown inkl. `dispatch_md_enter`/`dispatch_md_leave`/`dispatch_md_text` für z. B. `toc`), führt `on_after_render(page_ctx)` aus, baut die Seitennavigation (`generate_nav_html()`), rendert das Inja-Template und schreibt die `.html`-Datei.
 - **4. Post-Build:** Nach der letzten Datei läuft `dispatch(on_post_build)` für dateiübergreifende Aufgaben (`search`, `sitemap`, `minify`).
@@ -140,6 +140,7 @@ release: 2.2.3
 
 - **Release-Build (`.github/workflows/release-appimage.yml`):** Läuft nativ auf `ubuntu-24.04` (`x86_64`) bei `release: [published]` und `workflow_dispatch`. Der `build`-Job (`contents: read`) kompiliert mit `gcc-14`/`g++-14`, führt `ctest` und `python3 -m unittest discover -s tests` aus, erzeugt via `SKIP_BUILD=1 ./create_appimage.sh` (mit `APPIMAGE_EXTRACT_AND_RUN=1`, ohne FUSE) `SSG_gh_docs_bot-x86_64.AppImage` und `plugins.tar.gz`, erstellt `SHA256SUMS` und führt einen Smoke-Test (`--appimage-extract` + `AppRun`) durch.
 - **Publish & SBOM:** Bei `release: [published]` lädt der `publish`-Job (`contents: write`) die drei Dateien per `gh release upload ... --clobber` hoch. Parallel erzeugt `.github/workflows/sbom.yml` CycloneDX- und SPDX-SBOMs und hängt sie an dasselbe Release an.
+- **macOS-Build (`.github/workflows/macos-build.yml`):** Baut und testet bei Pull Requests auf einem macOS-Runner, auch aus der Installation. macOS-Artefakte werden nicht veröffentlicht.
 - **Consumer-Ausführung (`action.yml`):** Lädt die passende Release-Version nach ADR 0001 (`inputs.version` → `github.action_ref` bei `v*`-Tag → `releases/latest/download` bei `@main`/`./`), prüft `SHA256SUMS` (sofern vorhanden), extrahiert das AppImage und startet `AppRun` mit `LD_LIBRARY_PATH="$PWD/squashfs-root/usr/lib"`.
 
 ---
@@ -184,7 +185,6 @@ release: 2.2.3
 ## 11. Risiken und technische Schulden
 
 - **Fehlende Svelte-Quellen für 6 Fluid-Web-Components:** `Zheng-Bote/rz_wc-lib` (`v0.2.0`) enthält nur ältere Versionen ohne `rz-weather`/`rz-environment` und wurde im Commit `95de5bc` auf `LGPL-3.0` umgestellt (während `package.json` `MIT` angibt). Bis zur Rückportierung werden die 6 Bundles in `theme/fluid/assets/js/` direkt gepflegt (siehe [web-components-origin.md](../notes/web-components-origin.md)).
-- **Hardcodierte `.so`-Endung beim Plugin-Laden:** `src/core/site_builder.cpp:140` sucht fest nach `plugin_<name>.so`. Auf macOS erzeugt CMake `.dylib`, sodass ein lokaler macOS-Lauf ohne Anpassung (oder Symlinks) keine Plugins lädt.
 - **`popen()` im AsciiDoc-Plugin:** `src/plugins/asciidoc_plugin.cpp:48` ruft `asciidoctor` über `popen(cmd.c_str(), "r")` auf. Bei nicht vertrauenswürdigen Dateipfaden sollte auf eine shell-freie Prozessausführung oder striktes Escaping geprüft werden.
 - **`minify_html` nutzt Regex:** Im Gegensatz zu `minify_css` arbeitet `MinifyPlugin::minify_html` weiterhin mit `std::regex` (z. B. `>\s+<`).
 - **Altlasten in `src/plugins/`:** Drei unreferenzierte Dateien (`_breadcrumb_plugin copy.cpp`, `_sitemap_plugin copy.cpp`, `_shortcode_plugin.cpp_gemini`) liegen noch im Repository.

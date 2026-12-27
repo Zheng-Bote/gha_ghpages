@@ -18,7 +18,7 @@
 
 ## 1. Prerequisites
 
-- **OS:** Linux (tested), Windows/macOS (should work).
+- **OS:** Linux and macOS (tested), Windows (untested).
 - **Compiler:** C++23 compliant (GCC 13+, Clang 16+, MSVC latest).
 - **Build System:** CMake 3.23+.
 
@@ -31,7 +31,7 @@
     ```
 3.  Compile the project:
     ```bash
-    cmake --build build -j$(nproc)
+    cmake --build build --parallel
     ```
 4.  The executable `gh_docs_bot` will be in `build/`.
 

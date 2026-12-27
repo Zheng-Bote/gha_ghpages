@@ -31,7 +31,7 @@
 
 ## Features
 
-- **C++23 Core & Dynamic Plugins:** Modular host (`gh_docs_bot`) plus 14 shared-library plugins (`plugin_*.so`) loaded at runtime via `dlopen`.
+- **C++23 Core & Dynamic Plugins:** Modular host (`gh_docs_bot`) plus 14 shared-library plugins (`plugin_*.so` on Linux, `plugin_*.dylib` on macOS) loaded at runtime via `dlopen`.
 - **Multi-Format Support:** Markdown (`md4c`), HTML fragments, AsciiDoc (via optional `asciidoctor` CLI), and ODT/DOCX (`pugixml` + `kuba--/zip`).
 - **Prebuilt Linux `x86_64` Releases:** `.github/workflows/release-appimage.yml` builds and smoke-tests `SSG_gh_docs_bot-x86_64.AppImage`, `plugins.tar.gz`, and `SHA256SUMS` natively on `ubuntu-24.04`.
 - **Dynamic Version Resolution (`action.yml`):** Supports an optional `version` input; pinned callers (`@vX.Y.Z`) automatically receive the matching release, while `@main` falls back to `releases/latest/download` with `SHA256SUMS` verification (see [ADR 0001](docs/adr/0001-dynamische-release-version-in-action-yml.md)).
@@ -112,13 +112,15 @@ ctest --test-dir build --output-on-failure
 python3 -m unittest discover -s tests -v
 ```
 
-Run the generator locally:
+On macOS, the Xcode Command Line Tools (`xcode-select --install`) and `brew install cmake` are sufficient; `libcurl` is part of the macOS SDK. The AsciiDoc plugin additionally needs `brew install asciidoctor`.
+
+Run the generator locally from the repository root (paths in `fluid.cfg` are relative to it):
 
 ```sh
 ./build/gh_docs_bot theme/fluid/fluid.cfg docs
 ```
 
-*(Note: `SiteBuilder::register_plugins()` currently expects `plugin_<name>.so`; on macOS CMake outputs `.dylib`. For Linux `x86_64` AppImage packaging, run `./create_appimage.sh` on Linux or trigger the `release-appimage.yml` GitHub Actions workflow.)*
+*(Note: Prebuilt releases and `action.yml` are Linux `x86_64` only; on macOS, build from source. For Linux `x86_64` AppImage packaging, run `./create_appimage.sh` on Linux or trigger the `release-appimage.yml` GitHub Actions workflow.)*
 
 ## Documentation
 

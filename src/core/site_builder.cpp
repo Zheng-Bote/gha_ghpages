@@ -137,8 +137,9 @@ void SiteBuilder::register_plugins() {
         
         if (item.empty()) continue;
         
-        // Expecting "markdown" -> "plugin_markdown.so" (PREFIX was removed in CMake)
-        fs::path p = plugin_dir / std::format("plugin_{}.so", item);
+        // "markdown" -> "plugin_markdown.so" (Linux) or "plugin_markdown.dylib" (macOS);
+        // CMake defines the suffix, PREFIX was removed there
+        fs::path p = plugin_dir / std::format("plugin_{}{}", item, GHA_PLUGIN_SUFFIX);
         plugin_manager.load_plugin_from_file(p);
     }
 }

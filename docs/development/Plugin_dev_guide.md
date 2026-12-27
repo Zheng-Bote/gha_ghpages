@@ -1,6 +1,6 @@
 # Plugin Developer Guide
 
-The SSG is designed to be extended via Plugins using **Shared Libraries** (`.so` on Linux). A plugin can:
+The SSG is designed to be extended via Plugins using **Shared Libraries** (`.so` on Linux, `.dylib` on macOS). A plugin can:
 
 1. Provide a **Renderer** for a specific file extension (e.g., `.md`, `.txt`).
 2. Hook into the **Build Lifecycle** to modify metadata or content.
@@ -97,7 +97,7 @@ path=plugins
 enabled=markdown, html, toc, wordcount
 ```
 
-_Note: The name in `enabled` corresponds to the suffix of `libplugin_<name>.so`.\_
+_Note: The name in `enabled` corresponds to `<name>` in `plugin_<name>.so` (Linux) or `plugin_<name>.dylib` (macOS).\_
 
 **Step 4: Use in Template**
 In your HTML template:
