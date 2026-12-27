@@ -1,3 +1,17 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [Tech Spec — macOS-Unterstützung für den lokalen Build (`macos-support`)](#tech-spec--macos-unterst%C3%BCtzung-f%C3%BCr-den-lokalen-build-macos-support)
+  - [Architektur](#architektur)
+  - [Schnittstellen](#schnittstellen)
+  - [Datenmodell](#datenmodell)
+  - [Umsetzung der Akzeptanzkriterien](#umsetzung-der-akzeptanzkriterien)
+  - [Sicherheit](#sicherheit)
+  - [Offene Punkte](#offene-punkte)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ---
 feature: macos-support
 status: active
