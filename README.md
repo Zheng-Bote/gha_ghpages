@@ -1,3 +1,13 @@
+# GitHub Action for GitHub Pages — `gh_docs_bot`
+
+![License](https://img.shields.io/badge/license-MIT-green.svg)
+![Platform](https://img.shields.io/badge/platform-Linux_x86__64-lightgrey.svg)
+[![GitHub release (latest by date)](https://img.shields.io/github/v/release/Zheng-Bote/gha_ghpages?logo=GitHub)](https://github.com/Zheng-Bote/gha_ghpages/releases)
+
+**`gh_docs_bot`** is a C++23 Static Site Generator (SSG, `CMakeLists.txt` version `2.2.3`) with 14 dynamically loaded shared-library plugins and a reusable composite GitHub Action (`action.yml`). It converts Markdown, HTML fragments, AsciiDoc, and Office files (ODT/DOCX) into a static documentation website with automatic navigation, search index, sitemap, and the modern Fluid UI theme.
+
+---
+
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Table of Contents**
@@ -16,26 +26,6 @@
   - [Author](#author)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
-
-# GitHub Action for GitHub Pages — `gh_docs_bot`
-
-![License](https://img.shields.io/badge/license-MIT-green.svg)
-![Platform](https://img.shields.io/badge/platform-Linux_x86__64-lightgrey.svg)
-[![GitHub release (latest by date)](https://img.shields.io/github/v/release/Zheng-Bote/gha_ghpages?logo=GitHub)](https://github.com/Zheng-Bote/gha_ghpages/releases)
-
-**`gh_docs_bot`** is a C++23 Static Site Generator (SSG, `CMakeLists.txt` version `2.2.3`) with 14 dynamically loaded shared-library plugins and a reusable composite GitHub Action (`action.yml`). It converts Markdown, HTML fragments, AsciiDoc, and Office files (ODT/DOCX) into a static documentation website with automatic navigation, search index, sitemap, and the modern Fluid UI theme.
-
-## Table of Contents
-
-- [Features](#features)
-- [Architecture](#architecture)
-- [Included Plugins](#included-plugins)
-- [Status](#status)
-- [Usage (GitHub Action)](#usage-github-action)
-- [Local Build & Tests](#local-build--tests)
-- [Documentation](#documentation)
-- [License](#license)
-- [Author](#author)
 
 ---
 
