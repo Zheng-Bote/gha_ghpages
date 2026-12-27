@@ -25,6 +25,8 @@ Before building the project, ensure that your development environment meets the 
 - **Make** or **Ninja**: Build tool.
 - **libcurl**: Development headers and library must be installed on your system.
   - _Ubuntu/Debian_: `sudo apt install libcurl4-openssl-dev`
+  - _macOS_: included in the macOS SDK. Install the Xcode Command Line Tools (`xcode-select --install`) and CMake (`brew install cmake`).
+- **asciidoctor** (optional): needed at runtime for `.adoc` files, e.g. `brew install asciidoctor` on macOS.
 
 ## Dependencies
 
@@ -58,10 +60,10 @@ Follow these steps to configure and build the application:
     cmake -S . -B build
     ```
 
-3.  **Build the target:**
+3.  **Build the program and all plugins:**
 
     ```bash
-    cmake --build build -j$(nproc) --target gh_docs_bot
+    cmake --build build --parallel
     ```
 
 4.  **Install (Optional):**
@@ -72,6 +74,8 @@ Follow these steps to configure and build the application:
 ## Output
 
 After a successful build, the executable `gh_docs_bot` will be available in the `build/` directory (or `build/Debug`/`build/Release` depending on the platform/generator).
+
+The plugins are in `build/plugins/`: `plugin_<name>.so` on Linux, `plugin_<name>.dylib` on macOS. The program looks for the suffix of the platform it was built on. After `cmake --install`, the plugins are in `bin/plugins/` below the install prefix; set `path` in the `[plugins]` section accordingly.
 
 ## Usage
 

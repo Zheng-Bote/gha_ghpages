@@ -45,7 +45,7 @@ release: 2.2.3
 
 | Priority | Quality Goal | Concrete Target / Evidence |
 |---|---|---|
-| 1 | **Extensibility & Decoupling** | Host binary (`gh_docs_bot`) and 14 plugins (`plugin_*.so`) are separated via `IPlugin`/`IRenderer`/`IPluginHost` and loaded at runtime using `dlopen`. |
+| 1 | **Extensibility & Decoupling** | Host binary (`gh_docs_bot`) and 14 plugins (`plugin_*.so`, on macOS `.dylib`) are separated via `IPlugin`/`IRenderer`/`IPluginHost` and loaded at runtime using `dlopen`. |
 | 2 | **Reproducibility & Supply-Chain Security** | All `FetchContent` dependencies are pinned to fixed MIT-licensed tags or commit SHAs (`CMakeLists.txt`); releases ship `SHA256SUMS` and CycloneDX/SPDX SBOMs. |
 | 3 | **Accessibility & Modern Web** | The Fluid theme uses `light-dark()`, `@layer`, `:focus-visible`, `prefers-reduced-motion`, `@media (forced-colors: active)`, and verified WCAG 1.4.3 contrasts (≥ 4.5:1 across all 10 themes in light & dark mode). |
 | 4 | **Fast, Maintainable CI Usage** | `action.yml` downloads prebuilt Linux `x86_64` artifacts instead of compiling on every run; 3-tier version resolution (ADR 0001). |
@@ -89,7 +89,7 @@ release: 2.2.3
 
 ## 4. Solution Strategy
 
-- **Modular Plugin Architecture:** Instead of a monolith, `SiteBuilder` orchestrates a `PluginManager` that loads enabled plugins (`plugin_<name>.so`) at runtime. Each file type (`.md`, `.htm`/`.html`, `.adoc`, `.odt`/`.docx`) connects via `IRenderer`; cross-cutting features attach to lifecycle and MD4C event hooks.
+- **Modular Plugin Architecture:** Instead of a monolith, `SiteBuilder` orchestrates a `PluginManager` that loads enabled plugins (`plugin_<name>.so`, on macOS `.dylib`) at runtime. Each file type (`.md`, `.htm`/`.html`, `.adoc`, `.odt`/`.docx`) connects via `IRenderer`; cross-cutting features attach to lifecycle and MD4C event hooks.
 - **Event-Driven Markdown Rendering & Stateful CSS Minifier:** TOC and auto-ID generation hook directly into MD4C parser events (no fragile HTML regex). `include/plugins/css_minifier.hpp` replaces regex minification with a stateful scanner using balanced lookahead (preserving descendant combinators before `:`, strings, and `url(...)`).
 - **Modern, Zero-Build Fluid Theme:** `theme/fluid/assets/css/` relies on Baseline Widely Available features (`light-dark()`, `@layer`, `oklch()`, `color-mix(in oklab, ...)`, `:focus-visible`, `prefers-reduced-motion`, `@media (forced-colors: active)`) with no CSS build step.
 - **Prebuilt Linux `x86_64` Releases:** `.github/workflows/release-appimage.yml` builds and tests the AppImage, `plugins.tar.gz`, and `SHA256SUMS` natively on `ubuntu-24.04` and uploads them automatically on `release: [published]`.
@@ -127,7 +127,7 @@ release: 2.2.3
 
 <img src="02-build-pipeline.svg" alt="Build Pipeline" height="800" width="auto">
 
-- **1. Initialization:** `SiteBuilder::load_config()` parses `config.cfg` (`template`, `output`, `assets`, `base_path`, `[plugins]` `path`/`enabled`). `register_plugins()` loads each enabled plugin as `plugin_<name>.so` via `dlopen(..., RTLD_NOW)` and invokes `create_plugin(this)`. Then `on_init(site_ctx)` is dispatched, the output directory is recreated, and `assets/` is copied recursively.
+- **1. Initialization:** `SiteBuilder::load_config()` parses `config.cfg` (`template`, `output`, `assets`, `base_path`, `[plugins]` `path`/`enabled`). `register_plugins()` loads each enabled plugin as `plugin_<name>.so` (on macOS `.dylib`) via `dlopen(..., RTLD_NOW)` and invokes `create_plugin(this)`. Then `on_init(site_ctx)` is dispatched, the output directory is recreated, and `assets/` is copied recursively.
 - **2. Scan:** `scan_directory()` traverses `source_root` recursively, ignores hidden entries (`.*`) and directories named `assets`, checks supported extensions via `plugin_manager.get_renderer(ext)`, and sorts folders and files alphabetically into `DirNode`.
 - **3. Per File:** `process_node()` / `process_file()` invokes `on_before_render(page_ctx)`, renders content via `IRenderer::render(page_ctx)` (for Markdown including `dispatch_md_enter`/`dispatch_md_leave`/`dispatch_md_text`, e.g. for `toc`), runs `on_after_render(page_ctx)`, builds sidebar navigation (`generate_nav_html()`), renders the Inja template, and writes the `.html` file.
 - **4. Post-Build:** After the last file, `dispatch(on_post_build)` runs cross-page tasks (`search`, `sitemap`, `minify`).
@@ -140,6 +140,7 @@ release: 2.2.3
 
 - **Release Build (`.github/workflows/release-appimage.yml`):** Runs natively on `ubuntu-24.04` (`x86_64`) on `release: [published]` and `workflow_dispatch`. The `build` job (`contents: read`) compiles with `gcc-14`/`g++-14`, runs `ctest` and `python3 -m unittest discover -s tests`, creates `SSG_gh_docs_bot-x86_64.AppImage` and `plugins.tar.gz` via `SKIP_BUILD=1 ./create_appimage.sh` (with `APPIMAGE_EXTRACT_AND_RUN=1`, no FUSE required), writes `SHA256SUMS`, and executes a smoke test (`--appimage-extract` + `AppRun`).
 - **Publish & SBOM:** On `release: [published]`, the `publish` job (`contents: write`) uploads all three files via `gh release upload ... --clobber`. In parallel, `.github/workflows/sbom.yml` generates CycloneDX and SPDX SBOMs and attaches them to the same release.
+- **macOS Build (`.github/workflows/macos-build.yml`):** Builds and tests pull requests on a macOS runner, including a run from the installed tree. No macOS artifacts are published.
 - **Consumer Execution (`action.yml`):** Downloads the matching release version per ADR 0001 (`inputs.version` → `github.action_ref` on `v*` tags → `releases/latest/download` on `@main`/`./`), verifies `SHA256SUMS` when present, extracts the AppImage, and launches `AppRun` with `LD_LIBRARY_PATH="$PWD/squashfs-root/usr/lib"`.
 
 ---
@@ -184,7 +185,6 @@ release: 2.2.3
 ## 11. Risks and Technical Debts
 
 - **Missing Svelte sources for 6 Fluid web components:** `Zheng-Bote/rz_wc-lib` (`v0.2.0`) only contains older versions without `rz-weather`/`rz-environment` and switched to `LGPL-3.0` in commit `95de5bc` (while `package.json` still lists `MIT`). Until backported, the 6 bundles in `theme/fluid/assets/js/` are maintained directly (see [web-components-origin.md](../notes/web-components-origin.md)).
-- **Hardcoded `.so` suffix when loading plugins:** `src/core/site_builder.cpp:140` always looks for `plugin_<name>.so`. On macOS CMake produces `.dylib`, so a local macOS run cannot load plugins without adjustment (or symlinks).
 - **`popen()` in the AsciiDoc plugin:** `src/plugins/asciidoc_plugin.cpp:48` invokes `asciidoctor` via `popen(cmd.c_str(), "r")`. For untrusted file paths, shell-free execution or strict escaping should be reviewed.
 - **`minify_html` still uses regex:** Unlike `minify_css`, `MinifyPlugin::minify_html` still relies on `std::regex` (e.g. `>\s+<`).
 - **Stale files in `src/plugins/`:** Three unreferenced files (`_breadcrumb_plugin copy.cpp`, `_sitemap_plugin copy.cpp`, `_shortcode_plugin.cpp_gemini`) remain in the repository.

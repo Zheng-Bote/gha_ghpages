@@ -33,6 +33,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **macOS support for local builds (`macos-support`):** The plugin suffix now comes from CMake (`.dylib` on macOS, `.so` on Linux), and installed plugins find their libraries through a relative RPATH on macOS. New CTest `smoke_plugins` loads all 14 plugins and renders a page; `.github/workflows/macos-build.yml` runs it on macOS for every pull request.
+
+### Changed
+
+- **`theme/fluid/fluid.cfg`:** Paths are now relative to the repository root instead of absolute paths of one machine.
+
 ## [2.2.3] - 2026-12-18
 
 ### Fixed

@@ -1,0 +1,35 @@
+name: macOS Build & Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and test on macOS
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Configure and build (C++23)
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
+          cmake --build build --parallel
+
+      - name: Run C++ and Python tests
+        run: |
+          ctest --test-dir build --output-on-failure
+          python3 -m unittest discover -s tests -v
+
+      - name: Smoke-test the installed tree
+        run: |
+          PREFIX="$RUNNER_TEMP/gh_docs_bot"
+          cmake --install build --prefix "$PREFIX"
+          python3 tests/smoke_plugins.py "$PREFIX/bin/gh_docs_bot" "$PREFIX/bin/plugins"
