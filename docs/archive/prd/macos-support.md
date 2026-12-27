@@ -2,6 +2,7 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Table of Contents**
 
+  - [release: 2.3.0](#release-230)
 - [PRD — macOS-Unterstützung für den lokalen Build (`macos-support`)](#prd--macos-unterst%C3%BCtzung-f%C3%BCr-den-lokalen-build-macos-support)
   - [Problem](#problem)
   - [Ziel](#ziel)

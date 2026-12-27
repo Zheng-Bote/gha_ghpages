@@ -2,6 +2,10 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Table of Contents**
 
+  - [feature: macos-support
+status: archived
+archive-after:
+release: 2.3.0](#feature-macos-support%0Astatus-archived%0Aarchive-after%0Arelease-230)
 - [Plan — macOS-Unterstützung für den lokalen Build (`macos-support`)](#plan--macos-unterst%C3%BCtzung-f%C3%BCr-den-lokalen-build-macos-support)
   - [Tasks](#tasks)
 
