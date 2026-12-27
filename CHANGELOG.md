@@ -35,13 +35,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-27
+
 ### Added
 
-- **macOS support for local builds (`macos-support`):** The plugin suffix now comes from CMake (`.dylib` on macOS, `.so` on Linux), and installed plugins find their libraries through a relative RPATH on macOS. New CTest `smoke_plugins` loads all 14 plugins and renders a page; `.github/workflows/macos-build.yml` runs it on macOS for every pull request.
+- **macOS support for local builds (`macos-support`, PR #23 / #22):** The plugin suffix now comes from CMake (`.dylib` on macOS, `.so` on Linux), and installed plugins find their libraries through a relative RPATH on macOS. New CTest `smoke_plugins` loads all 14 plugins and renders a page; `.github/workflows/macos-build.yml` runs it on macOS for every pull request.
 
 ### Changed
 
 - **`theme/fluid/fluid.cfg`:** Paths are now relative to the repository root instead of absolute paths of one machine.
+- **Images in the Fluid theme:** Images no longer overflow the content area (`max-width: 100%`) and keep their aspect ratio when no `height` is set.
+- **Code font size in the Fluid theme:** Inline code and code blocks use the new token `--code-font-size` (default `--font-size-small`).
 
 ## [2.2.3] - 2026-12-18
 
@@ -110,7 +114,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release of `gh_docs_bot`, a C++ Static Site Generator packaged as a reusable GitHub Action to build and deploy static documentation websites from Markdown files.
 
-[Unreleased]: https://github.com/Zheng-Bote/gha_ghpages/compare/v2.2.3...HEAD
+[Unreleased]: https://github.com/Zheng-Bote/gha_ghpages/compare/v2.3.0...HEAD
+[2.3.0]: https://github.com/Zheng-Bote/gha_ghpages/compare/v2.2.3...v2.3.0
 [2.2.3]: https://github.com/Zheng-Bote/gha_ghpages/compare/v2.2.2...v2.2.3
 [2.2.2]: https://github.com/Zheng-Bote/gha_ghpages/compare/v2.1.0...v2.2.2
 [2.1.0]: https://github.com/Zheng-Bote/gha_ghpages/compare/v2.0.0...v2.1.0

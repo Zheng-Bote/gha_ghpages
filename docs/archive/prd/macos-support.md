@@ -1,20 +1,6 @@
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**
-
-- [PRD — macOS-Unterstützung für den lokalen Build (`macos-support`)](#prd--macos-unterst%C3%BCtzung-f%C3%BCr-den-lokalen-build-macos-support)
-  - [Problem](#problem)
-  - [Ziel](#ziel)
-  - [Nutzer](#nutzer)
-  - [Umfang](#umfang)
-  - [Nicht-Ziele](#nicht-ziele)
-  - [Akzeptanzkriterien](#akzeptanzkriterien)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
-
 ---
 feature: macos-support
-status: active
+status: archived
 archive-after:
 touches:
   - CMakeLists.txt
@@ -28,6 +14,7 @@ touches:
   - docs/development/**
   - docs/howtos/**
   - .sdd/adr-lock.json
+release: 2.3.0
 ---
 
 # PRD — macOS-Unterstützung für den lokalen Build (`macos-support`)
