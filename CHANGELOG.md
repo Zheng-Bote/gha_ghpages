@@ -4,6 +4,7 @@
 
 - [Changelog](#changelog)
   - [[Unreleased]](#unreleased)
+  - [[2.3.0] - 2026-12-27](#230---2026-12-27)
     - [Added](#added)
     - [Changed](#changed)
   - [[2.2.3] - 2026-12-18](#223---2026-12-18)
