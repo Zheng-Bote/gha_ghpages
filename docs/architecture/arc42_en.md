@@ -1,10 +1,10 @@
 ---
-release: 2.2.3
+release: 2.3.0
 ---
 
 # Architecture Documentation — `gha_ghpages` (`gh_docs_bot`) (arc42)
 
-- **Date:** 2026-12-18 (Release `v2.2.3`, project version `2.2.3` per `CMakeLists.txt`)
+- **Date:** 2026-12-27 (Release `v2.3.0`, project version `2.3.0` per `CMakeLists.txt`)
 - **System:** `gh_docs_bot` — C++23 Static Site Generator with 14 dynamically loaded shared-library plugins, Fluid UI theme, and composite GitHub Action (`action.yml`).
 - **Constitution:** [constitution.md](../../constitution.md) · **Diagram Index:** [docs/architecture/README.md](README.md) · **German version:** [arc42.md](arc42.md)
 
